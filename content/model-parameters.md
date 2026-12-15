@@ -4,7 +4,7 @@ enableToc: true
 unlisted: true
 ---
 
-Every input of the bioeconomic model and where its value comes from. Values are those of the model as submitted ([download the Excel model](/Aquaponics_NPV_Model_S1.xlsx), sheet *Parameter_Sources*). Sources link to their paper note on this site when there is one, otherwise to the DOI or web page. Prices are in USD for Votuporanga, São Paulo, Brazil.
+Every input of the bioeconomic model and where its value comes from. Values are those of the model as submitted ([download the Excel model](/aquaponics_npv_model_s1.xlsx), sheet *Parameter_Sources*). Sources link to their paper note on this site when there is one, otherwise to the DOI or web page. Prices are in USD for Votuporanga, São Paulo, Brazil.
 
 
 ## 1. Farm size and choices (Framework, System_Parameters)
