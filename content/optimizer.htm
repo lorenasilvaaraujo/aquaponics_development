@@ -1,7 +1,8 @@
 <!doctype html>
 <!--
   AQUAPONICS.DEV — Guided Investment Dashboard
-  Self-contained. Vue 3 + Open-Meteo climate. Set API_BASE to your Render URL.
+  Vue 3 page. The model runs in the browser: optimizer-model.js is generated from the Excel workbook
+  by scripts/optimizer-model/build.py. Climate of searched cities: Open-Meteo.
 -->
 <html lang="en">
 <head>
@@ -39,6 +40,10 @@ body{
 .brand-txt h1{font-family:'Fraunces',serif;font-weight:600;font-size:1.45rem;color:#fff;line-height:1}
 .brand-txt p{font-size:.8rem;color:rgba(255,255,255,.6);margin-top:.25rem;font-weight:300}
 .head-spacer{flex:1}
+.home-nav{position:relative;z-index:2;margin-bottom:1rem}
+.home-link{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .85rem;border-radius:100px;font-size:.82rem;
+  color:rgba(255,255,255,.85);text-decoration:none;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.home-link:hover{color:#fff;background:rgba(255,255,255,.18)}
 .loc-badge{display:flex;align-items:center;gap:.5rem;padding:.5rem .9rem;background:var(--glass);
   border:1px solid var(--line);border-radius:100px;color:rgba(255,255,255,.85);font-size:.8rem;backdrop-filter:blur(12px)}
 .loc-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--leaf-lt);box-shadow:0 0 8px var(--leaf-lt)}
@@ -256,356 +261,477 @@ body{
 
 @media(max-width:820px){.step3grid{grid-template-columns:1fr !important}}
 
+
+/* ── selects, site chips, country row ─────────────────────────────────── */
+.fld select,.adv-f select,.country-row select{width:100%;padding:.55rem .6rem;border-radius:10px;border:1px solid #D5E0DE;
+  background:#fff;font-family:'Outfit';font-size:.88rem;color:var(--ink);font-weight:500}
+.adv-f select.changed{background:#FFF7ED;border-color:#F0C089}
+.fld input.nopre{padding-left:.75rem}
+.fld .hint{display:inline}
+.site-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.site-chip{padding:.45rem .85rem;border-radius:100px;border:1px solid var(--line);background:var(--glass);color:#fff;
+  font-family:'Outfit';font-size:.82rem;cursor:pointer;transition:all .15s}
+.site-chip:hover{background:rgba(255,255,255,.2)}
+.site-chip.sel{background:#fff;color:var(--ink);border-color:transparent;font-weight:600}
+.site-chip .cc{opacity:.6;font-size:.7rem;margin-left:.25rem}
+.country-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.country-row label{font-size:.8rem;color:var(--muted)}
+.country-row select{width:auto;min-width:180px}
+.country-row .city-region{margin-top:0}
+.note-box{margin-top:.7rem;background:#FFF7ED;border:1px solid #F0C089;color:#7A4B0B;border-radius:10px;padding:.6rem .8rem;font-size:.8rem}
+.eq-row.auto{cursor:default;opacity:.75}
+.eq-name em{font-size:.66rem;color:var(--teal);font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-left:.3rem}
+.adv-search{width:100%;padding:.55rem .8rem;border-radius:10px;border:1px solid #D5E0DE;font-family:'Outfit';font-size:.88rem;margin-bottom:1rem}
+.adv-f label{cursor:help}
+
+/* ── Monte Carlo risk card ────────────────────────────────────────────── */
+.risk-card .stale{opacity:.45;transition:opacity .2s}
+.risk-wait .bar{height:8px;border-radius:100px;background:#E4EDEB;overflow:hidden;margin-bottom:.7rem}
+.risk-wait .fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--aqua));transition:width .15s}
+.risk-top{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.risk-p{text-align:center;min-width:130px}
+.risk-p .big{font-family:'Fraunces',serif;font-size:2.7rem;font-weight:700;line-height:1}
+.risk-p .big.yes{color:var(--pos)}.risk-p .big.no{color:var(--neg)}.risk-p .big.mid{color:var(--gold)}
+.risk-p .lbl{font-size:.74rem;color:var(--muted);margin-top:.3rem}
+.risk-txt{flex:1;min-width:230px}
+.risk-txt .verdict-chip{display:inline-block;font-size:.82rem;padding:.4rem 1rem}
+.verdict-chip.mid{background:rgba(233,162,59,.18);color:#A66A0C}
+.risk-txt p{font-size:.86rem;line-height:1.5;margin-top:.6rem;color:var(--ink)}
+strong.pos{color:var(--pos)}strong.neg{color:var(--neg)}
+.hb-pos{fill:#6CC88A}.hb-neg{fill:#F0A3A3}
+.risk-legend{font-size:.7rem;color:var(--muted);margin-top:.2rem}
+.risk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:.9rem}
+@media(max-width:640px){.risk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.risk-stats div{background:#F2F7F6;border-radius:10px;padding:.5rem .65rem}
+.risk-stats span{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.risk-stats strong{font-size:.92rem;font-variant-numeric:tabular-nums}
+.risk-inputs{margin-top:.9rem;font-size:.8rem}
+.risk-inputs summary{cursor:pointer;color:var(--teal);font-weight:600}
+.risk-inputs .log-tbl{margin-top:.5rem}
+.risk-inputs .log-tbl th,.risk-inputs .log-tbl td{text-align:left}
+
 </style>
 </head>
 <body>
-<div class="shell"><div id="app"></div></div>
+<div class="shell"><nav class="home-nav"><a href="/" class="home-link">← aquaponics.dev home</a></nav><div id="app"></div></div>
+<script src="optimizer-model.js"></script>
 <script>
 
-// ─── Backend ────────────────────────────────────────────────────────────────
-const API_BASE = 'https://aquaponics-backend.onrender.com';
-
-const { createApp, reactive, ref, computed, watch, onMounted } = Vue;
+// ─── Model ──────────────────────────────────────────────────────────────────
+// All the calculations run in this page. optimizer-model.js is generated from the
+// Excel workbook by scripts/optimizer-model/build.py (see that file to update it).
+const { createApp, reactive, ref, computed, watch } = Vue;
+const M = window.AquaModel, META = M.meta, eng = M.create();
 const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const GREEN_EMOJI = {Tomato:'🍅',Lettuce:'🥬',Chicória:'🥬','Almeirão Pão de Açúcar':'🥬','Almeirão Amargo':'🥬',Espinafre:'🥬',Alface:'🥬',Salsinha:'🌿',Manjericão:'🌿',Agrião:'🌿',Cebolinha:'🧅'};
-const FISH_EMOJI = {Tilapia:'🐟',Trout:'🐠'};
+const MONTH_COLS = ['C','D','E','F','G','H','I','J','K','L','M','N'];          // Location_Data: Jan..Dec
+const WB_COLS = ['Y','Z','AA','AB','AC','AD','AE','AF','AG','AH','AI','AJ'];   // wet-bulb temperature Jan..Dec
+const YEAR_COLS = ['S','T','U','V','W','X','Y','Z','AA','AB','AC'];            // Framework: year 0..10
+const CLIMATE_YEARS = [2011, 2020];                                            // searched cities: ERA5 via Open-Meteo
+const HOURLY_YEARS = [2016, 2020];                                             // ... and their 3-hour statistics
 
-// ─── Fallback data ──────────────────────────────────────────────────────────
-// Used if /options can't be reached (e.g. server still waking). Keeps the crop
-// and fish pickers usable instead of showing an empty page.
-const FALLBACK = {
-  greens:['Tomato','Lettuce','Chicória','Almeirão Pão de Açúcar','Almeirão Amargo','Espinafre','Alface','Salsinha','Manjericão','Agrião','Cebolinha'],
-  fish:['Tilapia','Trout'],
-  regions:['Africa','Asia','North America','South America','Europe','Oceania'],
-  green_price_default:{Tomato:3,Lettuce:5,'Chicória':10,'Almeirão Pão de Açúcar':10,'Almeirão Amargo':10,'Espinafre':15,'Alface':5,'Salsinha':15,'Manjericão':30,'Agrião':15,'Cebolinha':12},
-  fish_price_default:{Tilapia:10,Trout:15},
-  green_cost_default:(()=>{const o={};['Lettuce','Chicória','Almeirão Pão de Açúcar','Almeirão Amargo','Espinafre','Alface','Salsinha','Manjericão','Agrião','Cebolinha'].forEach(g=>o[g]={young:0.04,substrate:0.014});o.Tomato={young:0.5,substrate:32.2};return o;})(),
-  fish_cost_default:{Tilapia:{young:0.16,feed:2},Trout:{young:0.16,feed:3}},
-  region_defaults:{'Africa':{energy:0.133,water:0.5},'Asia':{energy:0.107,water:0.3},'North America':{energy:0.165,water:1.0},'South America':{energy:0.203,water:0.8},'Europe':{energy:0.240,water:3.5},'Oceania':{energy:0.266,water:4.0}},
-  equipment:[
-    {row:25,name:'Aeration Pump',group:'Fish tank',factor:1.05,default:0},
-    {row:35,name:'Ventilators',group:'Hydroponic area',factor:1.00,default:1},
-    {row:36,name:'De-humidifier',group:'Hydroponic area',factor:1.00,default:1},
-    {row:37,name:'Greenhouse',group:'Hydroponic area',factor:1.05,default:0},
-    {row:38,name:'Lighting',group:'Hydroponic area',factor:0.98,default:0},
-    {row:43,name:'pH sensor',group:'Hydroponic unit',factor:1.02,default:1},
-    {row:44,name:'Nutrient dosing unit',group:'Hydroponic unit',factor:1.00,default:0},
-    {row:45,name:'Hanging/moving Gutter',group:'Hydroponic unit',factor:1.00,default:0},
-    {row:46,name:'UV-sterilization',group:'Hydroponic unit',factor:1.00,default:0},
-    {row:47,name:'Pollination vibrator',group:'Hydroponic unit',factor:1.00,default:0},
-    {row:51,name:'Biologic Surface Area',group:'Synergies',factor:1.00,default:1},
-    {row:52,name:'Periphyton Surface Area',group:'Synergies',factor:1.01,default:1},
-    {row:53,name:'Biofloc',group:'Synergies',factor:1.02,default:0},
-    {row:54,name:'Aerobic mineralization',group:'Synergies',factor:1.11,default:1},
-    {row:55,name:'UASB Bioreactor',group:'Synergies',factor:1.00,default:0},
-    {row:56,name:'EGSB Bioreactor',group:'Synergies',factor:1.00,default:0},
-    {row:57,name:'Gravity Separation (RFS)',group:'Synergies',factor:1.00,default:0},
-  ],
-  country_region:{DZ:'Africa',AO:'Africa',EG:'Africa',ET:'Africa',GH:'Africa',KE:'Africa',MA:'Africa',NG:'Africa',ZA:'Africa',TZ:'Africa',TN:'Africa',UG:'Africa',SN:'Africa',CI:'Africa',CM:'Africa',ZW:'Africa',ZM:'Africa',MZ:'Africa',
-    CN:'Asia',IN:'Asia',ID:'Asia',JP:'Asia',KR:'Asia',TH:'Asia',VN:'Asia',PH:'Asia',MY:'Asia',SG:'Asia',PK:'Asia',BD:'Asia',LK:'Asia',NP:'Asia',SA:'Asia',AE:'Asia',IL:'Asia',TR:'Asia',IR:'Asia',IQ:'Asia',KZ:'Asia',MM:'Asia',KH:'Asia',LA:'Asia',MN:'Asia',TW:'Asia',HK:'Asia',
-    US:'North America',CA:'North America',MX:'North America',GT:'North America',CU:'North America',DO:'North America',HN:'North America',CR:'North America',PA:'North America',NI:'North America',SV:'North America',JM:'North America',HT:'North America',BZ:'North America',BS:'North America',
-    BR:'South America',AR:'South America',CO:'South America',CL:'South America',PE:'South America',VE:'South America',EC:'South America',BO:'South America',PY:'South America',UY:'South America',GY:'South America',SR:'South America',
-    GB:'Europe',FR:'Europe',DE:'Europe',IT:'Europe',ES:'Europe',PT:'Europe',NL:'Europe',BE:'Europe',CH:'Europe',AT:'Europe',SE:'Europe',NO:'Europe',DK:'Europe',FI:'Europe',IE:'Europe',PL:'Europe',CZ:'Europe',GR:'Europe',RO:'Europe',HU:'Europe',UA:'Europe',RU:'Europe',BG:'Europe',HR:'Europe',RS:'Europe',SK:'Europe',SI:'Europe',LT:'Europe',LV:'Europe',EE:'Europe',IS:'Europe',LU:'Europe',
-    AU:'Oceania',NZ:'Oceania',FJ:'Oceania',PG:'Oceania',NC:'Oceania',SB:'Oceania',VU:'Oceania',WS:'Oceania',TO:'Oceania'},
+const EMOJI = [[/tomato/i,'🍅'],[/strawberry/i,'🍓'],[/cucumber/i,'🥒'],[/eggplant/i,'🍆'],[/chive/i,'🧅'],
+  [/basil|parsley|mint|coriander|cilantro|watercress/i,'🌿'],[/trout/i,'🐠'],[/catfish|pangasius/i,'🐡'],
+  [/tilapia|carp|tambaqui/i,'🐟']];
+const emoji = (name, dflt) => (EMOJI.find(([re]) => re.test(name)) || [0, dflt])[1];
+const SITE_LABEL = {WestLafayette:'West Lafayette'};
+const countryByIso3 = Object.fromEntries(META.countries.map(c => [c.iso3, c]));
+const countryByIso2 = Object.fromEntries(META.countries.filter(c => c.iso2).map(c => [c.iso2, c]));
+const FARM_HELP = {
+  'New aquaponic farm':'Everything is bought new.',
+  'Existing RAS + new hydroponics':'You already own the fish system; only the plant side is new.',
+  'Existing hydroponics + new RAS':'You already own the hydroponics; only the fish side is new.',
+  'Hydroponics only (no fish)':'A new farm with plants only.',
+  'RAS only (no plants)':'A new farm with fish only.',
+  'Existing RAS alone':'Your current fish farm carrying on as it is (for comparison).',
+  'Existing hydroponics alone':'Your current hydroponic farm carrying on as it is (for comparison).',
 };
+// The workbook's base case is the hydroponic farm alone; the dashboard starts from the whole aquaponic farm.
+const DEFAULT_FARM = ((META.choices.find(c => c.name === 'FARM_START') || {}).options || []).includes('New aquaponic farm')
+  ? 'New aquaponic farm' : eng.get('FARM_START');
+const nice = (v, d = 4) => (typeof v === 'number' ? +v.toPrecision(d) : v);
+const differs = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) > 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : a !== b);
 
-// ─── Robust fetch: tolerate Render's HTML holding page during cold start ─────
-async function getJSON(url, init, {tries=6, onWait=null}={}){
-  let lastErr;
-  for(let i=0;i<tries;i++){
-    try{
-      const r = await fetch(url, init);
-      const txt = await r.text();
-      let data;
-      try{ data = JSON.parse(txt); }
-      catch(_){
-        // Not JSON => almost always Render's HTML page while the free instance boots.
-        throw Object.assign(new Error('waking'), {waking:true, status:r.status});
-      }
-      if(!r.ok) throw new Error(data.detail || r.statusText);
-      return data;
-    }catch(e){
-      lastErr = e;
-      const retryable = e.waking || e.name==='TypeError'; // TypeError = network/CORS blip
-      if(!retryable || i===tries-1) break;
-      if(onWait) onWait(i+1, tries);
-      await new Promise(res=>setTimeout(res, 5000)); // free tier can take ~30-50s total
-    }
-  }
-  throw lastErr;
+// Wet-bulb temperature from air temperature (°C) and relative humidity (%): Stull (2011), as in the workbook.
+function wetBulb(t, rh) {
+  return t * Math.atan(0.151977 * Math.sqrt(rh + 8.313659)) + Math.atan(t + rh) - Math.atan(rh - 1.676331)
+    + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh) - 4.686035;
 }
 
 createApp({
   setup(){
     const stepNum = ref(1);
-    const opts = reactive(JSON.parse(JSON.stringify(FALLBACK)));  // start usable
-    const backendUp = ref(false);
-    const wakingMsg = ref(null);
 
-    // step 1 — location
+    // ── step 1: location ──
     const cityQuery = ref('');
     const cityBusy = ref(false);
     const cityErr = ref(null);
-    const location = reactive({name:'',country:'',country_code:'',admin1:'',lat:null,lon:null,region:null,climate:null});
+    // mode 'preset' = one of the sites of the workbook; 'city' = searched, climate from Open-Meteo
+    const loc = reactive({mode:null, name:'', label:'', admin1:'', countryName:'', lat:null, lon:null, pop:null, clim:null, note:null});
+    const country = ref(null);          // ISO3 of the country whose prices, wages, interest and currency are used
+    let siteCountry = null;             // the country the site itself is in
 
-    // step 2 — species
-    const chosenGreen = ref(null);
-    const chosenFish = ref(null);
-
-    // step 3 — economics
-    const f = reactive({
-      total_area:1000, equity:10000, cost_of_equity:0.171, debt_interest_rate:0.1186,
-      crop_price:null, fish_price:null, crop_younglings:null, substrate:null,
-      fish_younglings:null, fish_feed:null, energy_price:null, water_price:null,
-    });
-
-    // equipment toggles: { "35": 1, "37": 0, ... }
-    const equip = reactive({});
-    function initEquip(){
-      (opts.equipment||[]).forEach(e=>{ if(equip[e.row]===undefined) equip[e.row]=e.default; });
-    }
-    initEquip();
-    const equipGroups = computed(()=>{
-      const g={};
-      (opts.equipment||[]).forEach(e=>{ (g[e.group]=g[e.group]||[]).push(e); });
-      return g;
-    });
-    function toggleEquip(row){ equip[row] = equip[row] ? 0 : 1; }
-
-    // ── advanced (red-font) inputs ──
-    const adv = reactive({});
-    const advOpen = ref(false);
-    const advDraft = reactive({});
-    function advDefaults(){
-      const d = Object.assign({}, opts.advanced_defaults||{});
-      const gb = (opts.green_bio||{})[chosenGreen.value] || {};
-      const fb = (opts.fish_bio||{})[chosenFish.value] || {};
-      return Object.assign(d, gb, fb);
-    }
-    function initAdv(){ Object.assign(adv, advDefaults()); }
-    const advGroups = computed(()=>{
-      const g={};
-      (opts.advanced||[]).forEach(a=>{ (g[a.group]=g[a.group]||[]).push(a); });
-      return g;
-    });
-    function openAdv(){ Object.keys(advDraft).forEach(k=>delete advDraft[k]); Object.assign(advDraft, adv); advOpen.value=true; }
-    function closeAdv(){ advOpen.value=false; }
-    function applyAdv(){ Object.assign(adv, advDraft); advOpen.value=false; recalcNow(); }
-    function resetAdv(){ Object.assign(advDraft, advDefaults()); }
-    function advChanged(k){ const d=advDefaults(); return d[k]!==undefined && Number(advDraft[k])!==Number(d[k]); }
-
-    // ── scenario log ──
-    const log = ref([]);
-    let lastSnap = null;
-    let scenarioN = 0;
-    function snapshot(){
-      return {
-        green:chosenGreen.value, fish:chosenFish.value, region:location.region,
-        f:Object.assign({}, f), equip:Object.assign({}, equip), adv:Object.assign({}, adv),
-      };
-    }
-    const F_LABELS = {total_area:'area', equity:'equity', cost_of_equity:'cost of equity',
-      debt_interest_rate:'debt interest', crop_price:'{crop} price', fish_price:'{fish} price',
-      crop_younglings:'crop seedlings', substrate:'substrate', fish_younglings:'fingerlings',
-      fish_feed:'fish feed', energy_price:'energy price', water_price:'water price'};
-    const fmtN = v => (typeof v==='number' && !Number.isInteger(v)) ? +v.toFixed(4) : v;
-    function describe(prev, cur){
-      if(!prev) return null;
-      const out=[];
-      if(prev.green!==cur.green) out.push('crop → '+cur.green);
-      if(prev.fish!==cur.fish) out.push('fish → '+cur.fish);
-      if(prev.region!==cur.region) out.push('region → '+cur.region);
-      Object.keys(cur.f).forEach(k=>{
-        if(Number(prev.f[k])!==Number(cur.f[k])){
-          const lbl=(F_LABELS[k]||k).replace('{crop}',cur.green).replace('{fish}',cur.fish);
-          out.push(lbl+' → '+fmtN(cur.f[k]));
-        }
-      });
-      const eqName = r => ((opts.equipment||[]).find(e=>String(e.row)===String(r))||{}).name || ('row '+r);
-      Object.keys(cur.equip).forEach(r=>{
-        if((prev.equip[r]?1:0)!==(cur.equip[r]?1:0)) out.push((cur.equip[r]?'toggle on ':'toggle off ')+eqName(r));
-      });
-      const advName = k => ((opts.advanced||[]).find(a=>a.key===k)||{}).label || k;
-      Object.keys(cur.adv).forEach(k=>{
-        if(Number(prev.adv[k])!==Number(cur.adv[k])) out.push(advName(k).toLowerCase()+' → '+fmtN(cur.adv[k]));
-      });
-      return out;
-    }
-    // `cur` is the snapshot taken when the request was ISSUED, so the description
-    // always matches the numbers in `result` (responses can arrive out of order).
-    function logScenario(result, cur){
-      const changes = describe(lastSnap, cur);
-      if(changes && changes.length===0) { lastSnap = cur; return; }   // nothing user-visible changed
-      scenarioN += 1;
-      const wf = result.waterfall || {};
-      log.value.unshift({
-        n: scenarioN,
-        changes: changes,                 // null => baseline
-        npv: result.npv, payback: result.payback_years,
-        investment: result.total_investment,
-        energy: Math.abs(wf['Energy Costs'] || 0),
-        water:  Math.abs(wf['Water Costs']  || 0),
-      });
-      if(log.value.length>15) log.value.pop();
-      lastSnap = cur;
-    }
-    function clearLog(){ log.value=[]; scenarioN=0; lastSnap=snapshot(); }
-
-    const res = ref(null);
-    const busy = ref(false);
-    const err = ref(null);
-    let timer=null;
-
-    const money = v => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
-
-    // Warm the backend up in the background; merge real options when they arrive.
-    onMounted(async()=>{
-      wakingMsg.value = 'Connecting to the calculation service…';
-      try{
-        const d = await getJSON(API_BASE+'/options', undefined, {
-          tries:8, onWait:(n)=>{ wakingMsg.value = 'Waking the calculation service… (attempt '+n+')'; }
+    function applyLocation(){
+      if(loc.mode === 'preset'){ eng.set('CLIMATE_SITE', loc.name); }
+      else {
+        // A searched city takes over the rows of the last site of the workbook's climate tables.
+        const last = META.sites[META.sites.length - 1], rows = last.rows, c = loc.clim;
+        const series = {T:c.T, P:c.P, ET:c.ET, PAR:c.PAR, RS:c.RS};
+        const put = (a, v) => { if(M.cells['Location_Data!' + a] !== undefined) eng.set('Location_Data!' + a, v); };
+        Object.keys(rows).forEach(v => {
+          const r = rows[v];
+          put('A' + r, 'Custom|' + v); put('B' + r, 'Custom');
+          if(series[v]) MONTH_COLS.forEach((col, m) => put(col + r, series[v][m]));
+          put('O' + r, loc.lat); put('P' + r, loc.lon); put('R' + r, siteCountry);
         });
-        Object.assign(opts, d);
-        initEquip();
-        if(chosenGreen.value) initAdv();
-        backendUp.value = true;
-        wakingMsg.value = null;
-      }catch(e){
-        backendUp.value = false;
-        wakingMsg.value = null;
-        // Not fatal: fallback data keeps steps 1-2 fully usable.
+        WB_COLS.forEach((col, m) => put(col + rows.T, c.WB[m]));
+        put('S' + rows.T, loc.pop || 0);
+        // 3-hour statistics of the air (Climate_Hourly, used for greenhouse air heating)
+        const hput = (a, v) => { if(M.cells['Climate_Hourly!' + a] !== undefined) eng.set('Climate_Hourly!' + a, v); };
+        Object.keys(last.hourly || {}).forEach(k => {
+          const r = last.hourly[k];
+          hput('A' + r, 'Custom|' + k); hput('B' + r, 'Custom');
+          if(c.H && c.H[k]) MONTH_COLS.forEach((col, m) => hput(col + r, c.H[k][m]));
+        });
+        eng.set('CLIMATE_SITE', 'Custom');
       }
-    });
-
-    // ---- Step 1: geocode + climate (same approach as the climate widget) ----
-    function dateRange(){
-      const now=new Date();
-      const end=new Date(now.getFullYear(),now.getMonth(),0);
-      const start=new Date(end.getFullYear()-3,end.getMonth(),1);
-      const fmt=d=>d.toISOString().slice(0,10);
-      return {start:fmt(start),end:fmt(end)};
+      if(country.value && country.value !== siteCountry) eng.set('COUNTRY', country.value);
     }
+    function readClimate(){
+      const col = c => MO.map((_, m) => eng.get('Location_Data!' + c + (7 + m)));
+      return {RS:col('B'), T:col('C'), PAR:col('D'), P:col('E'), ET:col('F')};
+    }
+    function pickSite(s){
+      cityErr.value = null;
+      siteCountry = s.country; country.value = s.country;
+      Object.assign(loc, {mode:'preset', name:s.name, label:SITE_LABEL[s.name] || s.name, admin1:'',
+        countryName:(countryByIso3[s.country] || {}).name || s.country, lat:s.lat, lon:s.lon, pop:s.pop, note:null});
+      eng.reset(); applyLocation(); eng.calc();
+      loc.clim = readClimate();
+    }
+
     async function geocode(q){
       const url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=en&format=json';
       const r=await fetch(url); if(!r.ok) throw new Error('Geocoding failed ('+r.status+')');
       const j=await r.json(); if(!j.results||!j.results.length) return null; return j.results[0];
     }
-    async function fetchArchive(lat,lon,start,end){
-      const vars=['temperature_2m_max','temperature_2m_min','precipitation_sum','et0_fao_evapotranspiration'].join(',');
-      const url='https://archive-api.open-meteo.com/v1/archive?latitude='+lat+'&longitude='+lon+'&start_date='+start+'&end_date='+end+'&daily='+vars+'&timezone=auto';
-      const r=await fetch(url); if(!r.ok) throw new Error('Archive API failed ('+r.status+')'); return r.json();
+    async function fetchArchive(lat,lon){
+      const vars=['temperature_2m_mean','precipitation_sum','et0_fao_evapotranspiration','shortwave_radiation_sum','relative_humidity_2m_mean'].join(',');
+      const url='https://archive-api.open-meteo.com/v1/archive?latitude='+lat+'&longitude='+lon+'&start_date='+CLIMATE_YEARS[0]+'-01-01&end_date='+CLIMATE_YEARS[1]+'-12-31&daily='+vars+'&timezone=auto';
+      const r=await fetch(url); if(!r.ok) throw new Error('Climate service failed ('+r.status+')'); return r.json();
     }
-    function aggregate(daily){
-      const b=Array.from({length:12},()=>({highs:[],lows:[],precip:[],et:[]}));
-      for(let i=0;i<daily.time.length;i++){
-        const m=new Date(daily.time[i]).getMonth();
-        const push=(a,v)=>{if(v!=null)a.push(v)};
-        push(b[m].highs,daily.temperature_2m_max[i]);
-        push(b[m].lows,daily.temperature_2m_min[i]);
-        push(b[m].precip,daily.precipitation_sum[i]);
-        push(b[m].et,daily.et0_fao_evapotranspiration[i]);
+    async function fetchHourly(lat,lon){
+      const url='https://archive-api.open-meteo.com/v1/archive?latitude='+lat+'&longitude='+lon+'&start_date='+HOURLY_YEARS[0]+'-01-01&end_date='+HOURLY_YEARS[1]+'-12-31&hourly=temperature_2m,shortwave_radiation&timezone=auto';
+      const r=await fetch(url); if(!r.ok) throw new Error('Climate service failed ('+r.status+')'); return r.json();
+    }
+    // Hourly values -> the 3-hour statistics of the workbook's Climate_Hourly sheet, by month and block
+    // (1 = 00-03 h ... 8 = 21-24 h, local time): dT block mean minus monthly mean temperature; sT SD of the hourly
+    // temperature in the block; rI, sI block mean and SD of radiation relative to the 24-h monthly mean; rho the
+    // correlation of hourly temperature and radiation in the block (0 without sun).
+    function hourlyStats(h){
+      const acc = MO.map(() => ({t:0, i:0, n:0, b:[0,1,2,3,4,5,6,7].map(() => ({n:0, t:0, i:0, tt:0, ii:0, ti:0}))}));
+      for(let k=0;k<h.time.length;k++){
+        const T = h.temperature_2m[k], I = h.shortwave_radiation[k];
+        if(T == null || I == null) continue;
+        const a = acc[+h.time[k].slice(5,7) - 1], x = a.b[Math.floor(+h.time[k].slice(11,13) / 3)];
+        a.t += T; a.i += I; a.n++;
+        x.n++; x.t += T; x.i += I; x.tt += T*T; x.ii += I*I; x.ti += T*I;
       }
-      const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
-      const high=[],mean=[],low=[],precip=[],et=[];
-      b.forEach(x=>{const h=avg(x.highs),l=avg(x.lows);high.push(+h.toFixed(1));low.push(+l.toFixed(1));mean.push(+((h+l)/2).toFixed(1));precip.push(Math.round(avg(x.precip)*30));et.push(Math.round(avg(x.et)*30));});
-      return {high,mean,low,precip,et};
+      const out = {};
+      ['dT','sT','rI','sI','rho'].forEach(s => { for(let b=1;b<=8;b++) out[s+'|'+b] = []; });
+      acc.forEach(a => {
+        const mt = a.n ? a.t / a.n : 0, mi = a.n ? a.i / a.n : 0;
+        a.b.forEach((x, j) => {
+          const n = x.n || 1, bt = x.t / n, bi = x.i / n;
+          const vt = Math.max(0, x.tt / n - bt*bt), vi = Math.max(0, x.ii / n - bi*bi), st = Math.sqrt(vt), si = Math.sqrt(vi);
+          const rho = st > 1e-9 && si > 1e-6 ? Math.max(-1, Math.min(1, (x.ti / n - bt*bi) / (st*si))) : 0;
+          const put = (s, v) => out[s+'|'+(j+1)].push(+v.toFixed(4));
+          put('dT', bt - mt); put('sT', st); put('rI', mi > 0 ? bi / mi : 0); put('sI', mi > 0 ? si / mi : 0); put('rho', rho);
+        });
+      });
+      return out;
     }
-
+    // Daily values -> the monthly normals the model uses: mean temperature, radiation and wet-bulb temperature,
+    // and monthly totals of rain and reference evapotranspiration (average of the years).
+    function aggregate(d){
+      const b = MO.map(() => ({t:[], rs:[], wb:[], p:{}, et:{}}));
+      for(let i=0;i<d.time.length;i++){
+        const y = d.time[i].slice(0,4), m = +d.time[i].slice(5,7) - 1, x = b[m];
+        const t = d.temperature_2m_mean[i], rh = d.relative_humidity_2m_mean[i];
+        if(t != null) x.t.push(t);
+        if(t != null && rh != null) x.wb.push(wetBulb(t, rh));
+        if(d.shortwave_radiation_sum[i] != null) x.rs.push(d.shortwave_radiation_sum[i]);
+        if(d.precipitation_sum[i] != null) x.p[y] = (x.p[y] || 0) + d.precipitation_sum[i];
+        if(d.et0_fao_evapotranspiration[i] != null) x.et[y] = (x.et[y] || 0) + d.et0_fao_evapotranspiration[i];
+      }
+      const avg = a => (a.length ? a.reduce((s,v)=>s+v,0)/a.length : 0);
+      const out = {T:[], P:[], ET:[], RS:[], PAR:[], WB:[]};
+      b.forEach(x => {
+        const rs = avg(x.rs);
+        out.T.push(+avg(x.t).toFixed(1)); out.WB.push(+avg(x.wb).toFixed(2));
+        out.P.push(Math.round(avg(Object.values(x.p)))); out.ET.push(Math.round(avg(Object.values(x.et))));
+        out.RS.push(+rs.toFixed(2)); out.PAR.push(+(rs * META.parShare).toFixed(2));
+      });
+      return out;
+    }
     async function searchCity(){
       const q=cityQuery.value.trim(); if(!q) return;
       cityBusy.value=true; cityErr.value=null;
       try{
-        const loc=await geocode(q);
-        if(!loc){cityErr.value='City not found. Try adding the country, e.g. "Toledo, Spain".';return;}
-        const {start,end}=dateRange();
-        const arch=await fetchArchive(loc.latitude,loc.longitude,start,end);
+        const g=await geocode(q);
+        if(!g){cityErr.value='City not found. Try adding the country, e.g. "Toledo, Spain".';return;}
+        const [arch, hourly]=await Promise.all([fetchArchive(g.latitude,g.longitude), fetchHourly(g.latitude,g.longitude).catch(() => null)]);
         if(!arch.daily||!arch.daily.time.length){cityErr.value='No climate data for this spot; try a nearby larger city.';return;}
-        const clim=aggregate(arch.daily);
-        const cc = loc.country_code || '';
-        const region = opts.country_region[cc] || FALLBACK.country_region[cc] || 'South America';
-        Object.assign(location,{name:loc.name,country:loc.country,country_code:cc,admin1:loc.admin1||'',lat:loc.latitude,lon:loc.longitude,region,climate:clim});
+        const known = countryByIso2[g.country_code || ''];
+        siteCountry = known ? known.iso3 : 'USA'; country.value = siteCountry;
+        Object.assign(loc, {mode:'city', name:g.name, label:g.name, admin1:g.admin1||'', countryName:g.country||'',
+          lat:g.latitude, lon:g.longitude, pop:g.population||0, clim:Object.assign(aggregate(arch.daily), {H: hourly && hourly.hourly && hourly.hourly.time ? hourlyStats(hourly.hourly) : null}),
+          note: known ? null : 'The model has no price, wage and interest data for '+(g.country||'this country')+'. United States values are used; pick a closer country below if you prefer.'});
       }catch(e){ cityErr.value='Error: '+e.message; }
       finally{ cityBusy.value=false; }
     }
-
     const climSummary = computed(()=>{
-      if(!location.climate) return null;
-      const c=location.climate;
-      const annual=(c.mean.reduce((s,v)=>s+v,0)/12);
-      const hotI=c.high.indexOf(Math.max(...c.high));
-      const wetI=c.precip.indexOf(Math.max(...c.precip));
-      const etI=c.et.indexOf(Math.max(...c.et));
-      return {annual:annual.toFixed(1),hot:MO[hotI]+' '+Math.round(c.high[hotI])+'°',wet:MO[wetI]+' '+c.precip[wetI]+'mm',et:MO[etI]+' '+c.et[etI]+'mm'};
+      const c=loc.clim; if(!c) return null;
+      const annual=c.T.reduce((s,v)=>s+v,0)/12, rain=c.P.reduce((s,v)=>s+v,0);
+      const hotI=c.T.indexOf(Math.max(...c.T)), coldI=c.T.indexOf(Math.min(...c.T)), lightI=c.RS.indexOf(Math.min(...c.RS));
+      return {annual:annual.toFixed(1), hot:MO[hotI]+' '+c.T[hotI].toFixed(1)+'°', cold:MO[coldI]+' '+c.T[coldI].toFixed(1)+'°',
+        rain:Math.round(rain)+' mm', light:MO[lightI]+' '+c.RS[lightI].toFixed(1)};
     });
+    const countryInfo = computed(()=> countryByIso3[country.value] || null);
 
-    // ---- Step transitions ----
-    function goSpecies(){ if(location.climate) stepNum.value=2; }
+    // ── step 2: species ──
+    const chosenGreen = ref(null);
+    const chosenFish = ref(null);
+    const speciesPrice = reactive({});
+    const cropMeta = computed(()=> META.crops.find(c=>c.name===chosenGreen.value));
+    const fishMeta = computed(()=> META.fish.find(c=>c.name===chosenFish.value));
+    function goSpecies(){
+      if(!loc.clim) return;
+      eng.reset(); applyLocation(); eng.calc();
+      META.crops.concat(META.fish).forEach(s => { speciesPrice[s.name] = eng.get(s.price); });
+      stepNum.value=2;
+    }
     function pickGreen(g){ chosenGreen.value=g; }
     function pickFish(fh){ chosenFish.value=fh; }
+
+    // ── step 3: economics ──
+    const f = reactive({
+      total_area: eng.get('Framework!M6'), equity: eng.get('Framework!M5'), farm_start: DEFAULT_FARM,
+      crop_price:null, fish_price:null, seedling:null, substrate:null, fingerling:null, feed:null,
+      energy:null, water:null, cost_equity:null, debt_rate:null,
+    });
+    const farmChoice = META.choices.find(c=>c.name==='FARM_START');
+    const advChoices = META.choices.filter(c=>!/^(FARM_START|CHOSEN_|CLIMATE_SITE|COUNTRY)/.test(c.name));
+    // Fields that start from a value suggested by the model and are only fixed once the user edits them.
+    const SUGGESTED = ['crop_price','fish_price','seedling','substrate','fingerling','feed','energy','water','cost_equity','debt_rate'];
+    const touched = reactive({});
+    const dflt = reactive({});          // suggested values of the fields above
+    function fieldRef(k){
+      const region = (countryInfo.value || {}).region, rr = META.regions.find(r=>r.name===region) || {};
+      return {crop_price:cropMeta.value.price, fish_price:fishMeta.value.price, seedling:cropMeta.value.seedling,
+        substrate:cropMeta.value.substrate, fingerling:fishMeta.value.fingerling, feed:fishMeta.value.feed,
+        energy: rr.energy || null, water: rr.water || null,
+        cost_equity:'Funding!E5', debt_rate:'Funding!E8'}[k];
+    }
+    function touch(k){ touched[k]=true; debouncedCalc(); }
+    function resetSuggested(){ SUGGESTED.forEach(k=>{ delete touched[k]; f[k]=nice(dflt[k]); }); recalcNow(); }
+    const anyTouched = computed(()=> SUGGESTED.some(k=>touched[k]));
+
+    // equipment
+    const equip = reactive({});
+    META.equipment.forEach(e=>{ if(!e.auto) equip[e.row]=e.default; });
+    const equipGroups = computed(()=>{
+      const g={};
+      META.equipment.forEach(e=>{ (g[e.group]=g[e.group]||[]).push(e); });
+      return g;
+    });
+    function toggleEquip(e){ if(e.auto) return; equip[e.row] = equip[e.row] ? 0 : 1; }
+    const equipOpen = ref(false);
+
+    // advanced inputs: named parameters of the workbook, option lists and the biology of the chosen species
+    const adv = reactive({});
+    const advDflt = reactive({});
+    const advOpen = ref(false);
+    const advDraft = reactive({});
+    const advFilter = ref('');
+    function speciesFields(){
+      const out=[];
+      [['crop',cropMeta.value],['fish',fishMeta.value]].forEach(([kind,sp])=>{
+        if(!sp) return;
+        META.speciesParams[kind].forEach(p=>out.push({key:kind+'.'+p.name, ref:p.sheet+'!'+p.col+(p.row+sp.i),
+          label:p.label, unit:p.unit, help:'', group:(kind==='crop'?'Crop: ':'Fish: ')+sp.name}));
+      });
+      return out;
+    }
+    const advFields = computed(()=> speciesFields().concat(META.params.map(p=>({key:p.name, ref:p.ref, label:p.label,
+      unit:p.unit.length<=30?p.unit:'', help:p.help+(p.unit.length>30?' — '+p.unit:''), group:p.group}))));
+    const advGroups = computed(()=>{
+      const q=advFilter.value.trim().toLowerCase(), g={};
+      advFields.value.forEach(a=>{
+        if(q && !(a.label+' '+a.help+' '+a.group).toLowerCase().includes(q)) return;
+        (g[a.group]=g[a.group]||[]).push(a);
+      });
+      return g;
+    });
+    function openAdv(){ Object.keys(advDraft).forEach(k=>delete advDraft[k]); Object.assign(advDraft, adv); advFilter.value=''; advOpen.value=true; }
+    function closeAdv(){ advOpen.value=false; }
+    function applyAdv(){ Object.assign(adv, advDraft); advOpen.value=false; recalcNow(); }
+    function resetAdv(){ Object.assign(advDraft, advDflt); }
+    function advChanged(k){ const v=advDraft[k]; return v!=='' && v!=null && differs(typeof advDflt[k]==='number'?Number(v):v, advDflt[k]); }
+    const advCount = computed(()=> Object.keys(adv).filter(k=>adv[k]!=='' && adv[k]!=null && differs(typeof advDflt[k]==='number'?Number(adv[k]):adv[k], advDflt[k])).length);
+
+    // ── calculation ──
+    const res = ref(null);
+    const err = ref(null);
+    const money = v => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+    const moneyK = v => (Math.abs(v)>=1e6 ? '$'+(v/1e6).toFixed(Math.abs(v)>=1e7?0:1)+'M' : '$'+Math.round(v/1e3)+'k').replace('$-','−$');
+    const localMoney = (v, ccy) => { try{ return new Intl.NumberFormat('en-US',{style:'currency',currency:ccy,maximumFractionDigits:0}).format(v); }catch(_){ return Math.round(v).toLocaleString('en-US')+' '+ccy; } };
+    const clean = v => (v===''||v===null||v===undefined||Number.isNaN(Number(v))) ? null : Number(v);
+
+    function baseConfig(){
+      eng.reset(); applyLocation();
+      eng.set('Framework!M9', chosenGreen.value).set('Framework!M10', chosenFish.value);
+      if(clean(f.total_area)!==null) eng.set('Framework!M6', clean(f.total_area));
+      if(clean(f.equity)!==null) eng.set('Framework!M5', clean(f.equity));
+      eng.set('Framework!M7', f.farm_start);
+    }
+    // Suggested values: what the model itself uses for this site, country and species.
+    function loadDefaults(){
+      baseConfig(); eng.calc();
+      SUGGESTED.forEach(k=>{ const r=fieldRef(k); dflt[k] = r ? eng.get(r) : null; if(!touched[k]) f[k]=nice(dflt[k]); });
+      Object.keys(advDflt).forEach(k=>delete advDflt[k]);
+      advFields.value.forEach(a=>{ advDflt[a.key]=nice(eng.get(a.ref), 6); });
+      advChoices.forEach(c=>{ advDflt[c.name]=c.value; });
+      Object.keys(adv).forEach(k=>{ if(!(k in advDflt)) delete adv[k]; });
+      Object.keys(advDflt).forEach(k=>{ if(!(k in adv)) adv[k]=advDflt[k]; });
+    }
+    function calc(){
+      if(mcJob){ mcJob.cancel(); mcJob=null; }
+      try{
+        baseConfig();
+        SUGGESTED.forEach(k=>{ const r=fieldRef(k), v=clean(f[k]); if(touched[k] && r && v!==null && differs(v, nice(dflt[k]))) eng.set(r, v); });
+        META.equipment.forEach(e=>{ if(!e.auto && (equip[e.row]?1:0)!==e.default) eng.set(e.ref, equip[e.row]?1:0); });
+        advFields.value.forEach(a=>{ const v=clean(adv[a.key]); if(v!==null && differs(v, advDflt[a.key])) eng.set(a.ref, v); });
+        advChoices.forEach(c=>{ if(adv[c.name] && adv[c.name]!==c.value) eng.set(c.ref, adv[c.name]); });
+        eng.calc();
+        const g = a => eng.get(a), n = a => { const v=eng.get(a); return typeof v==='number' && Number.isFinite(v) ? v : null; };
+        const npv = n('Framework!S18');
+        if(npv===null) throw new Error('the model returned '+g('Framework!S18')+' for this combination');
+        const wf = {};
+        for(let r=3;r<=11;r++){ const k=g('Framework!AE'+r); if(k) wf[String(k).replace(/FREE CASH FLOW.*/,'Free cash flow')] = n('Framework!AF'+r) || 0; }
+        const auto = {};
+        META.equipment.forEach(e=>{ if(e.auto) auto[e.row] = g(e.ref) ? 1 : 0; });
+        res.value = {
+          npv, npvLocal:n('Framework!S19'), ccy:g('Framework!T19'), verdict:npv>0?'YES':'NO',
+          payback:n('Framework!S20'), irr:n('Framework!S21'), wacc:n('WACC'),
+          investment:n('Investment!L4'), revenue:n('Framework!U3'), pf:n('Revenues!E4'),
+          split:{greens:n('Revenues!H4')||0, fish:n('Revenues!H6')||0, services:n('Revenues!H7')||0},
+          acc:YEAR_COLS.map(c=>n('Framework!'+c+'16')||0), waterfall:wf,
+          energy:n('Framework!U8')||0, water:n('Framework!U7')||0,
+          kgCrop:n('Revenues!I4')||0, kgFish:n('Revenues!I6')||0, hydroArea:n('HYDROPONIC_AREA')||0, tanks:n('FISH_TANK')||0,
+          auto, risks:eng.risks(),
+        };
+        err.value=null;
+        logScenario(res.value);
+        scheduleRisk();
+      }catch(e){ err.value='Could not calculate: '+e.message; }
+    }
+    let timer=null;
+    function debouncedCalc(){ if(stepNum.value===3){clearTimeout(timer);timer=setTimeout(calc,120);} }
+    function recalcNow(){ if(stepNum.value===3){ clearTimeout(timer); calc(); } }
+    watch(equip, debouncedCalc, {deep:true});
+
     function goEconomics(){
       if(!chosenGreen.value||!chosenFish.value) return;
-      f.crop_price = opts.green_price_default[chosenGreen.value] ?? null;
-      f.fish_price = opts.fish_price_default[chosenFish.value] ?? null;
-      const gc=opts.green_cost_default[chosenGreen.value]||{};
-      const fc=opts.fish_cost_default[chosenFish.value]||{};
-      f.crop_younglings=gc.young ?? null; f.substrate=gc.substrate ?? null;
-      f.fish_younglings=fc.young ?? null; f.fish_feed=fc.feed ?? null;
-      const rd=opts.region_defaults[location.region]||{};
-      f.energy_price=rd.energy ?? null; f.water_price=rd.water ?? null;
-      initAdv();
-      lastSnap = null; log.value = []; scenarioN = 0;   // fresh log per species choice
+      Object.keys(touched).forEach(k=>delete touched[k]);
+      Object.keys(adv).forEach(k=>delete adv[k]);
+      META.equipment.forEach(e=>{ if(!e.auto) equip[e.row]=e.default; });   // a new crop or site starts from the model's set-up
+      loadDefaults();
+      lastSnap=null; log.value=[]; scenarioN=0;
       stepNum.value=3;
       calc();
     }
-    function back(n){ stepNum.value=n; }
+    function back(n){ if(mcJob){ mcJob.cancel(); mcJob=null; risk.running=false; } stepNum.value=n; }
 
-    // ---- calculate ----
-    // Blank or half-typed fields must not be sent as '' / NaN.
-    const clean = v => (v===''||v===null||v===undefined||Number.isNaN(v)) ? null : Number(v);
-
-    let reqSeq = 0;   // guards against out-of-order responses
-    async function calc(){
-      const mySeq = ++reqSeq;
-      const snapAtRequest = snapshot();
-      busy.value=true; err.value=null;
-      try{
-        const payload={
-          chosen_green:chosenGreen.value, chosen_fish:chosenFish.value, region:location.region,
-          total_area:clean(f.total_area), equity:clean(f.equity),
-          cost_of_equity:clean(f.cost_of_equity), debt_interest_rate:clean(f.debt_interest_rate),
-          crop_price:clean(f.crop_price), fish_price:clean(f.fish_price),
-          crop_younglings:clean(f.crop_younglings), substrate:clean(f.substrate),
-          fish_younglings:clean(f.fish_younglings), fish_feed:clean(f.fish_feed),
-          energy_price:clean(f.energy_price), water_price:clean(f.water_price),
-          equipment:Object.fromEntries(Object.entries(equip).map(([k,v])=>[k, v?1:0])),
-          advanced:Object.fromEntries(Object.entries(adv).map(([k,v])=>[k, clean(v)])),
-          climate:location.climate,
-        };
-        const data = await getJSON(API_BASE+'/calculate',{
-          method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
-        },{tries:8, onWait:(n)=>{ if(mySeq===reqSeq) err.value='Waking the calculation service, this can take ~30s on the free tier… (attempt '+n+')'; }});
-        if(mySeq !== reqSeq) return;      // a newer request superseded this one
-        res.value = data;
-        err.value = null;
-        backendUp.value = true;
-        logScenario(data, snapAtRequest);
-      }catch(e){
-        if(mySeq !== reqSeq) return;
-        err.value = e.waking
-          ? 'The calculation service is still starting up. Give it a moment and adjust any field to retry.'
-          : ('Could not calculate: '+e.message);
-      }
-      finally{ if(mySeq === reqSeq) busy.value=false; }
+    // ── Monte Carlo risk range ──
+    const risk = reactive({running:false, progress:0, stats:null, stale:false});
+    let mcJob=null, mcTimer=null;
+    function scheduleRisk(){
+      risk.stale = !!risk.stats; risk.running=true; risk.progress=0;
+      clearTimeout(mcTimer);
+      mcTimer=setTimeout(()=>{
+        const entry = log.value[0];
+        let job = null;      // the first chunk runs before monteCarlo() returns
+        job = eng.monteCarlo({chunk:150, onProgress:p=>{ if(job===null || mcJob===job) risk.progress=p; }});
+        mcJob=job;
+        job.then(r=>{
+          if(mcJob!==job) return;
+          mcJob=null; risk.stats=r.stats; risk.running=false; risk.stale=false;
+          if(entry) entry.pPos=r.stats.pPositive;
+        }).catch(e=>{ if(e.message!=='cancelled') console.error(e); });
+      }, 250);
     }
-    function debouncedCalc(){ if(stepNum.value===3){clearTimeout(timer);timer=setTimeout(calc,500);} }
-    // Manual, immediate recalculation (used by the Recalculate button, Enter, and blur).
-    function recalcNow(){ if(stepNum.value===3){ clearTimeout(timer); calc(); } }
-    watch(f, debouncedCalc, {deep:true});
-    watch(equip, debouncedCalc, {deep:true});
+    const riskChart = computed(()=>{
+      const s=risk.stats; if(!s) return null;
+      const W=560,H=190,padL=8,padR=8,top=14,base=H-44;
+      const span=(s.max-s.min)||1, x=v=>padL+(v-s.min)/span*(W-padL-padR);
+      const peak=Math.max(...s.hist.map(b=>b.count));
+      const bars=s.hist.map((b,i)=>{ const h=b.count/peak*(base-top); return {i, x:x(b.from)+0.75, w:Math.max(1,x(b.to)-x(b.from)-1.5), y:base-h, h, pos:(b.from+b.to)/2>0}; });
+      const inRange=v=>v>=s.min&&v<=s.max;
+      const baseNpv = res.value ? res.value.npv : null;
+      return {W,H,base,top,bars, zero:inRange(0)?x(0):null, baseX:baseNpv!==null&&inRange(baseNpv)?x(baseNpv):null,
+        p5:x(s.p5), p50:x(s.p50), p95:x(s.p95), bandY:base+16,
+        ticks:[{x:x(s.min),t:moneyK(s.min),a:'start'},{x:x(s.max),t:moneyK(s.max),a:'end'}]};
+    });
+    const riskVerdict = computed(()=>{
+      const s=risk.stats; if(!s) return null;
+      const p=s.pPositive;
+      if(p>=0.9) return {cls:'yes', text:'Robust: profitable in almost every scenario'};
+      if(p>=0.6) return {cls:'yes', text:'Likely profitable, with a real downside'};
+      if(p>=0.4) return {cls:'mid', text:'A coin toss: about as likely to lose as to gain'};
+      if(p>=0.1) return {cls:'no', text:'Unlikely to pay back as configured'};
+      return {cls:'no', text:'Loses money in almost every scenario'};
+    });
+    function riskLabel(r){ return String(r.what||r.name).split(/[(;:]/)[0].trim(); }
+    function riskRange(r){
+      if(!r.on) return 'held at the base value';
+      if(r.dist==='Discrete') return 'one of two rules, drawn';
+      const pc = v => (v>=0?'+':'−')+Math.abs(v*100).toFixed(0)+'%';
+      if(r.dist==='Normal') return '± '+(r.sd*100).toFixed(0)+'% (std. dev.)';
+      return pc(r.min/r.mode-1)+' to '+pc(r.max/r.mode-1);
+    }
 
+    // ── scenario log ──
+    const log = ref([]);
+    let lastSnap=null, scenarioN=0;
+    const F_LABELS = {total_area:'area', equity:'equity', farm_start:'farm type', crop_price:'{crop} price', fish_price:'{fish} price',
+      seedling:'seedlings', substrate:'substrate', fingerling:'fingerlings', feed:'fish feed', energy:'energy price',
+      water:'water price', cost_equity:'cost of equity', debt_rate:'loan interest'};
+    function snapshot(){
+      const s={};
+      Object.keys(F_LABELS).forEach(k=>{ s[F_LABELS[k].replace('{crop}',chosenGreen.value).replace('{fish}',chosenFish.value)] = f[k]; });
+      META.equipment.forEach(e=>{ if(!e.auto) s[e.name.split(/[(:]/)[0].trim()] = equip[e.row] ? 'on' : 'off'; });
+      advFields.value.forEach(a=>{ s[a.label.toLowerCase()] = adv[a.key]; });
+      advChoices.forEach(c=>{ s[c.label.toLowerCase()] = adv[c.name]; });
+      return s;
+    }
+    function logScenario(r){
+      const cur=snapshot();
+      let changes=null;
+      if(lastSnap){
+        changes=Object.keys(cur).filter(k=>String(lastSnap[k])!==String(cur[k])).map(k=>k+' → '+nice(cur[k]));
+        if(!changes.length){ if(log.value[0]) Object.assign(log.value[0], {npv:r.npv, payback:r.payback, investment:r.investment}); return; }
+      }
+      scenarioN+=1;
+      log.value.unshift({n:scenarioN, changes, npv:r.npv, payback:r.payback, investment:r.investment, pPos:null});
+      if(log.value.length>15) log.value.pop();
+      lastSnap=cur;
+    }
+    function clearLog(){ log.value=[]; scenarioN=0; lastSnap=snapshot(); }
+
+    // ── charts ──
     const valPath = computed(()=>{
       if(!res.value) return null;
-      const acc=res.value.accumulated_value; const W=560,H=180,pad=28;
+      const acc=res.value.acc; const W=560,H=180,pad=28;
       const min=Math.min(...acc,0),max=Math.max(...acc,0),span=(max-min)||1;
       const x=i=>pad+(i/(acc.length-1))*(W-pad*2);
       const y=v=>H-pad-((v-min)/span)*(H-pad*2);
@@ -616,27 +742,27 @@ createApp({
       for(let i=1;i<acc.length;i++){if(acc[i-1]<0&&acc[i]>=0){const fr=-acc[i-1]/(acc[i]-acc[i-1]);brk={x:x(i-1)+fr*(x(i)-x(i-1)),y:zeroY};break;}}
       return {W,H,line,area,zeroY,pts,brk};
     });
-    const wfMax = computed(()=> res.value?Math.max(...Object.values(res.value.waterfall).map(Math.abs)):1);
-    // Gross Revenue is drawn as a stacked bar: greens + fish + services (sums to the total).
+    const wfMax = computed(()=> res.value?Math.max(1,...Object.values(res.value.waterfall).map(Math.abs)):1);
     const revSegs = computed(()=>{
-      const s = res.value && res.value.revenue_split;
+      const s = res.value && res.value.split;
       if(!s) return [];
-      const total = (s.greens||0)+(s.fish||0)+(s.services||0);
+      const total = s.greens+s.fish+s.services;
       if(total<=0) return [];
-      const barPct = Math.abs(total)/wfMax.value*100;   // width of the whole Gross Revenue bar
       return [
-        {cls:'greens',  label:'Greens',   val:s.greens,   w: s.greens/total*barPct},
-        {cls:'fish',    label:'Fish',     val:s.fish,     w: s.fish/total*barPct},
-        {cls:'serv',    label:'Services', val:s.services, w: s.services/total*barPct},
+        {cls:'greens', label:chosenGreen.value, val:s.greens, w:s.greens/total*100},
+        {cls:'fish',   label:chosenFish.value,  val:s.fish,   w:s.fish/total*100},
+        {cls:'serv',   label:'Services',        val:s.services, w:s.services/total*100},
       ].filter(x=>x.val>0);
     });
 
-    return {stepNum,opts,backendUp,wakingMsg,cityQuery,cityBusy,cityErr,location,searchCity,climSummary,goSpecies,
-      chosenGreen,chosenFish,pickGreen,pickFish,goEconomics,back,f,res,busy,err,calc,money,
-      valPath,wfMax,GREEN_EMOJI,FISH_EMOJI,
-      equip,equipGroups,toggleEquip,recalcNow,debouncedCalc,
-      adv,advOpen,advDraft,advGroups,openAdv,closeAdv,applyAdv,resetAdv,advChanged,
-      log,clearLog,revSegs};
+    return {stepNum,META,MO,SITE_LABEL,countryByIso3,emoji,FARM_HELP,
+      cityQuery,cityBusy,cityErr,loc,country,countryInfo,pickSite,searchCity,climSummary,goSpecies,
+      chosenGreen,chosenFish,speciesPrice,pickGreen,pickFish,goEconomics,back,
+      f,farmChoice,touched,touch,resetSuggested,anyTouched,res,err,money,moneyK,localMoney,
+      equip,equipGroups,toggleEquip,equipOpen,recalcNow,debouncedCalc,
+      adv,advOpen,advDraft,advFilter,advGroups,advChoices,advCount,openAdv,closeAdv,applyAdv,resetAdv,advChanged,
+      risk,riskChart,riskVerdict,riskLabel,riskRange,
+      log,clearLog,valPath,wfMax,revSegs};
   },
   template: `
   <div class="content">
@@ -646,39 +772,53 @@ createApp({
         <div class="brand-txt"><h1>Investment Dashboard</h1><p>Model your aquaponics venture step by step</p></div>
       </div>
       <div class="head-spacer"></div>
-      <div class="loc-badge" v-if="location.name"><span class="dot"></span> {{ location.name }}{{ location.admin1?', '+location.admin1:'' }}</div>
+      <div class="loc-badge" v-if="loc.clim"><span class="dot"></span> {{ loc.label }}{{ loc.admin1?', '+loc.admin1:'' }}</div>
     </div>
 
     <!-- Stepper -->
     <div class="steps">
       <div class="step-pill" :class="{active:stepNum===1,done:stepNum>1}"><span class="step-num">{{ stepNum>1?'✓':'1' }}</span> Location</div>
       <div class="step-pill" :class="{active:stepNum===2,done:stepNum>2}"><span class="step-num">{{ stepNum>2?'✓':'2' }}</span> Crop &amp; Fish</div>
-      <div class="step-pill" :class="{active:stepNum===3}"><span class="step-num">3</span> Prices &amp; Results</div>
+      <div class="step-pill" :class="{active:stepNum===3}"><span class="step-num">3</span> Prices, Results &amp; Risk</div>
     </div>
 
     <!-- STEP 1 -->
     <div v-if="stepNum===1" class="panel">
       <h2>Where will your farm be?</h2>
-      <p class="sub">We pull 3 years of local climate (temperature, rain, evapotranspiration) to size heating, cooling and water — and to set regional energy &amp; water prices.</p>
+      <p class="sub">The local climate (temperature, sunlight, rain, evapotranspiration) sizes heating, cooling, lighting and water. The country sets prices, wages, interest rates and the currency.</p>
       <div class="search-row">
-        <input v-model="cityQuery" @keydown.enter="searchCity" placeholder="Enter a city, e.g. São Paulo…"/>
+        <input v-model="cityQuery" @keydown.enter="searchCity" placeholder="Enter any city, e.g. São Paulo…"/>
         <button class="btn btn-primary" @click="searchCity" :disabled="cityBusy">
-          <span v-if="!cityBusy">Search</span><span v-else class="spin">Fetching…</span>
+          <span v-if="!cityBusy">Search</span><span v-else class="spin">Fetching climate…</span>
+        </button>
+      </div>
+      <div class="group-label" style="margin-top:.2rem">Or start from a reference site of the model</div>
+      <div class="site-row">
+        <button v-for="s in META.sites" :key="s.name" class="site-chip" :class="{sel:loc.mode==='preset'&&loc.name===s.name}" @click="pickSite(s)">
+          {{ SITE_LABEL[s.name]||s.name }} <span class="cc">{{ s.country }}</span>
         </button>
       </div>
       <div v-if="cityErr" class="err-box">{{ cityErr }}</div>
-      <div v-if="wakingMsg" class="wake-box"><span class="spin">◍</span> {{ wakingMsg }}</div>
 
-      <div v-if="location.climate">
+      <div v-if="loc.clim">
         <div class="city-card">
-          <div class="city-name">{{ location.name }}</div>
-          <div class="city-meta">{{ [location.admin1,location.country].filter(Boolean).join(', ') }} · {{ location.lat.toFixed(2) }}°, {{ location.lon.toFixed(2) }}°</div>
-          <div class="city-region">📍 Region: {{ location.region }} <span style="opacity:.6">(sets energy &amp; water prices)</span></div>
+          <div class="city-name">{{ loc.label }}</div>
+          <div class="city-meta">{{ [loc.admin1,loc.countryName].filter(Boolean).join(', ') }} · {{ loc.lat.toFixed(2) }}°, {{ loc.lon.toFixed(2) }}°
+            · {{ loc.mode==='preset' ? '1991–2020 climate normals (model data)' : '2011–2020 climate from Open-Meteo; light and wet-bulb temperature estimated' }}</div>
+          <div class="country-row">
+            <label>Prices, wages and interest of</label>
+            <select v-model="country">
+              <option v-for="c in META.countries" :key="c.iso3" :value="c.iso3">{{ c.name }}</option>
+            </select>
+            <span class="city-region" v-if="countryInfo">📍 {{ countryInfo.region }} tariffs · {{ countryInfo.ccy }}</span>
+          </div>
+          <div v-if="loc.note" class="note-box">{{ loc.note }}</div>
           <div class="clim-mini" v-if="climSummary">
-            <div class="c"><div class="cl">Annual avg</div><div class="cv">{{ climSummary.annual }}°C</div></div>
-            <div class="c"><div class="cl">Hottest</div><div class="cv">{{ climSummary.hot }}</div></div>
-            <div class="c"><div class="cl">Wettest</div><div class="cv">{{ climSummary.wet }}</div></div>
-            <div class="c"><div class="cl">Peak ET₀</div><div class="cv">{{ climSummary.et }}</div></div>
+            <div class="c"><div class="cl">Annual mean</div><div class="cv">{{ climSummary.annual }}°C</div></div>
+            <div class="c"><div class="cl">Warmest month</div><div class="cv">{{ climSummary.hot }}</div></div>
+            <div class="c"><div class="cl">Coolest month</div><div class="cv">{{ climSummary.cold }}</div></div>
+            <div class="c"><div class="cl">Rain per year</div><div class="cv">{{ climSummary.rain }}</div></div>
+            <div class="c"><div class="cl">Least sun (MJ/m²/d)</div><div class="cv">{{ climSummary.light }}</div></div>
           </div>
         </div>
         <button class="btn btn-primary btn-lg" @click="goSpecies">Continue to crop &amp; fish →</button>
@@ -689,26 +829,26 @@ createApp({
     <div v-if="stepNum===2" class="panel panel-solid">
       <button class="back-link" @click="back(1)" style="color:var(--muted)">← Change location</button>
       <h2>What will you grow?</h2>
-      <p class="sub">Pick one crop and one fish. You can compare others later by coming back.</p>
+      <p class="sub">Pick one crop and one fish. Prices are wholesale prices adjusted to {{ countryInfo ? countryInfo.name : 'your country' }}; you can change them in the next step.</p>
 
       <div class="group-label">Crop</div>
       <div class="choice-grid">
-        <div v-for="g in opts.greens" :key="g" class="choice" :class="{sel:chosenGreen===g}" @click="pickGreen(g)">
-          <div class="emoji">{{ GREEN_EMOJI[g]||'🌱' }}</div><div class="nm">{{ g }}</div>
-          <div class="pr">\${{ opts.green_price_default[g] }}/kg</div>
+        <div v-for="g in META.crops" :key="g.name" class="choice" :class="{sel:chosenGreen===g.name}" @click="pickGreen(g.name)">
+          <div class="emoji">{{ emoji(g.name,'🥬') }}</div><div class="nm">{{ g.name }}</div>
+          <div class="pr">\${{ (speciesPrice[g.name]||0).toFixed(2) }}/kg · {{ g.system==='Raft'?'raft':'substrate' }}</div>
         </div>
       </div>
 
       <div class="group-label">Fish</div>
       <div class="choice-grid">
-        <div v-for="fh in opts.fish" :key="fh" class="choice" :class="{sel:chosenFish===fh}" @click="pickFish(fh)">
-          <div class="emoji">{{ FISH_EMOJI[fh]||'🐟' }}</div><div class="nm">{{ fh }}</div>
-          <div class="pr">\${{ opts.fish_price_default[fh] }}/kg</div>
+        <div v-for="fh in META.fish" :key="fh.name" class="choice" :class="{sel:chosenFish===fh.name}" @click="pickFish(fh.name)">
+          <div class="emoji">{{ emoji(fh.name,'🐟') }}</div><div class="nm">{{ fh.name }}</div>
+          <div class="pr">\${{ (speciesPrice[fh.name]||0).toFixed(2) }}/kg</div>
         </div>
       </div>
 
       <button class="btn btn-primary btn-lg" :disabled="!chosenGreen||!chosenFish" @click="goEconomics">
-        Continue to prices &amp; results →
+        Continue to prices, results &amp; risk →
       </button>
     </div>
 
@@ -716,77 +856,81 @@ createApp({
     <div v-if="stepNum===3" style="display:grid;grid-template-columns:360px 1fr;gap:1.25rem" class="step3grid">
       <div class="panel panel-solid">
         <button class="back-link" @click="back(2)" style="color:var(--muted)">← Change crop &amp; fish</button>
-        <h2>Prices &amp; costs</h2>
-        <p class="sub">Suggested values for {{ location.region }} — adjust to your local market.</p>
+        <h2>Your farm</h2>
+        <p class="sub">Values in green are what the model suggests for {{ countryInfo ? countryInfo.name : 'this country' }}. Change any of them to match your own quotes.</p>
 
+        <div class="fld" style="margin-bottom:1rem">
+          <label>Farm type</label>
+          <select v-model="f.farm_start" @change="recalcNow">
+            <option v-for="o in farmChoice.options" :key="o" :value="o">{{ o }}</option>
+          </select>
+          <div class="hint" style="margin-top:.3rem">{{ FARM_HELP[f.farm_start] }}</div>
+        </div>
         <div class="lever">
-          <label>Total area <span class="v">{{ f.total_area.toLocaleString() }} m²</span></label>
-          <input type="range" min="100" max="5000" step="50" v-model.number="f.total_area" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/>
-          <div class="range-row"><span>100</span><span>5,000</span></div>
+          <label>Total area <span class="v">{{ Number(f.total_area).toLocaleString() }} m²</span></label>
+          <input type="range" min="100" max="10000" step="50" v-model.number="f.total_area" @input="debouncedCalc" @change="recalcNow"/>
+          <div class="range-row"><span>100</span><span>10,000</span></div>
         </div>
         <div class="lever">
           <label>Equity invested <span class="v">{{ money(f.equity) }}</span></label>
-          <input type="range" min="0" max="300000" step="5000" v-model.number="f.equity" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/>
-          <div class="range-row"><span>$0</span><span>$300k</span></div>
+          <input type="range" min="0" max="1000000" step="5000" v-model.number="f.equity" @input="debouncedCalc" @change="recalcNow"/>
+          <div class="range-row"><span>$0 (all borrowed)</span><span>$1M</span></div>
         </div>
 
         <div class="group-label">Sell prices</div>
         <div class="field-grid">
           <div class="fld"><label>{{ chosenGreen }} <span class="hint">$/kg</span></label>
-            <div class="input-wrap"><span class="prefix">$</span><input type="number" step="0.5" v-model.number="f.crop_price" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/></div></div>
+            <div class="input-wrap"><span class="prefix">$</span><input :class="{suggested:!touched.crop_price}" type="number" step="0.1" v-model.number="f.crop_price" @input="touch('crop_price')" @keyup.enter="recalcNow"/></div></div>
           <div class="fld"><label>{{ chosenFish }} <span class="hint">$/kg</span></label>
-            <div class="input-wrap"><span class="prefix">$</span><input type="number" step="0.5" v-model.number="f.fish_price" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/></div></div>
+            <div class="input-wrap"><span class="prefix">$</span><input :class="{suggested:!touched.fish_price}" type="number" step="0.1" v-model.number="f.fish_price" @input="touch('fish_price')" @keyup.enter="recalcNow"/></div></div>
         </div>
 
         <div class="group-label">Input costs</div>
         <div class="field-grid">
-          <div class="fld"><label>Crop seedlings <span class="hint">$/plant</span></label>
-            <div class="input-wrap"><span class="prefix">$</span><input type="number" step="0.01" v-model.number="f.crop_younglings" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/></div></div>
+          <div class="fld"><label>Seedlings <span class="hint">$/plant</span></label>
+            <div class="input-wrap"><span class="prefix">$</span><input :class="{suggested:!touched.seedling}" type="number" step="0.005" v-model.number="f.seedling" @input="touch('seedling')" @keyup.enter="recalcNow"/></div></div>
           <div class="fld"><label>Substrate <span class="hint">$/plant</span></label>
-            <div class="input-wrap"><span class="prefix">$</span><input type="number" step="0.01" v-model.number="f.substrate" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/></div></div>
+            <div class="input-wrap"><span class="prefix">$</span><input :class="{suggested:!touched.substrate}" type="number" step="0.005" v-model.number="f.substrate" @input="touch('substrate')" @keyup.enter="recalcNow"/></div></div>
           <div class="fld"><label>Fingerlings <span class="hint">$/fish</span></label>
-            <div class="input-wrap"><span class="prefix">$</span><input type="number" step="0.01" v-model.number="f.fish_younglings" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/></div></div>
+            <div class="input-wrap"><span class="prefix">$</span><input :class="{suggested:!touched.fingerling}" type="number" step="0.01" v-model.number="f.fingerling" @input="touch('fingerling')" @keyup.enter="recalcNow"/></div></div>
           <div class="fld"><label>Fish feed <span class="hint">$/fish</span></label>
-            <div class="input-wrap"><span class="prefix">$</span><input type="number" step="0.1" v-model.number="f.fish_feed" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/></div></div>
+            <div class="input-wrap"><span class="prefix">$</span><input :class="{suggested:!touched.feed}" type="number" step="0.05" v-model.number="f.feed" @input="touch('feed')" @keyup.enter="recalcNow"/></div></div>
         </div>
 
-        <div class="group-label">Utilities <span class="sug-tag">suggested for {{ location.region }}</span></div>
+        <div class="group-label">Utilities</div>
         <div class="field-grid">
-          <div class="fld"><label>Energy <span class="hint">$/kWh</span></label>
-            <div class="input-wrap"><span class="prefix">$</span><input class="suggested" type="number" step="0.01" v-model.number="f.energy_price" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/></div></div>
+          <div class="fld"><label>Electricity <span class="hint">$/kWh</span></label>
+            <div class="input-wrap"><span class="prefix">$</span><input :class="{suggested:!touched.energy}" type="number" step="0.01" v-model.number="f.energy" @input="touch('energy')" @keyup.enter="recalcNow"/></div></div>
           <div class="fld"><label>Water <span class="hint">$/m³</span></label>
-            <div class="input-wrap"><span class="prefix">$</span><input class="suggested" type="number" step="0.1" v-model.number="f.water_price" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/></div></div>
+            <div class="input-wrap"><span class="prefix">$</span><input :class="{suggested:!touched.water}" type="number" step="0.1" v-model.number="f.water" @input="touch('water')" @keyup.enter="recalcNow"/></div></div>
         </div>
 
-        <div class="group-label">Financing</div>
-        <div class="lever" style="margin-top:.3rem">
-          <label>Cost of equity <span class="v">{{ (f.cost_of_equity*100).toFixed(1) }}%</span></label>
-          <input type="range" min="0" max="0.4" step="0.005" v-model.number="f.cost_of_equity" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/>
+        <div class="group-label">Financing <span class="hint" style="text-transform:none;letter-spacing:0">nominal, per year</span></div>
+        <div class="field-grid">
+          <div class="fld"><label>Loan interest <span class="hint">fraction</span></label>
+            <div class="input-wrap"><input class="nopre" :class="{suggested:!touched.debt_rate}" type="number" step="0.005" v-model.number="f.debt_rate" @input="touch('debt_rate')" @keyup.enter="recalcNow"/></div></div>
+          <div class="fld"><label>Cost of equity <span class="hint">fraction</span></label>
+            <div class="input-wrap"><input class="nopre" :class="{suggested:!touched.cost_equity}" type="number" step="0.005" v-model.number="f.cost_equity" @input="touch('cost_equity')" @keyup.enter="recalcNow"/></div></div>
         </div>
-        <div class="lever">
-          <label>Debt interest <span class="v">{{ (f.debt_interest_rate*100).toFixed(1) }}%</span></label>
-          <input type="range" min="0" max="0.4" step="0.005" v-model.number="f.debt_interest_rate" @input="debouncedCalc" @change="recalcNow" @keyup.enter="recalcNow"/>
-        </div>
+        <button v-if="anyTouched" class="log-clear" style="margin-top:.6rem" @click="resetSuggested">↺ back to the suggested values</button>
 
-        <div class="group-label">Equipment &amp; productivity</div>
-        <p class="eq-hint">Only equipment with a productivity factor is listed. The system takes the <strong>highest</strong> activated factor; every item still adds investment, maintenance and energy cost.</p>
-        <div v-for="(items,grp) in equipGroups" :key="grp" class="eq-group">
-          <div class="eq-grp-name">{{ grp }}</div>
-          <div v-for="e in items" :key="e.row" class="eq-row" @click="toggleEquip(e.row)">
-            <div class="eq-switch" :class="{on:equip[e.row]}"><span class="knob"></span></div>
-            <div class="eq-name">{{ e.name }}</div>
-            <div class="eq-factor" :class="{boost:e.factor>1, drag:e.factor<1}">
-              {{ e.factor>1 ? '+'+((e.factor-1)*100).toFixed(0)+'%' : (e.factor<1 ? ((e.factor-1)*100).toFixed(0)+'%' : '—') }}
+        <div class="group-label" style="cursor:pointer" @click="equipOpen=!equipOpen">Equipment {{ equipOpen?'▾':'▸' }}</div>
+        <template v-if="equipOpen">
+          <p class="eq-hint">Switch items on or off. Each one adds investment, replacement and energy cost; a percentage means it raises crop yield (the highest active one counts). Items marked <em>auto</em> are sized by the climate.</p>
+          <div v-for="(items,grp) in equipGroups" :key="grp" class="eq-group">
+            <div class="eq-grp-name">{{ grp }}</div>
+            <div v-for="e in items" :key="e.row" class="eq-row" :class="{auto:e.auto}" @click="toggleEquip(e)">
+              <div class="eq-switch" :class="{on:e.auto ? (res && res.auto[e.row]) : equip[e.row]}"><span class="knob"></span></div>
+              <div class="eq-name">{{ e.name.replace(/\\s*\\(auto:[^)]*\\)/,'') }} <em v-if="e.auto">auto</em></div>
+              <div class="eq-factor" :class="{boost:e.factor>1, drag:e.factor<1}">
+                {{ e.factor>1 ? '+'+((e.factor-1)*100).toFixed(0)+'%' : (e.factor<1 ? ((e.factor-1)*100).toFixed(0)+'%' : '') }}
+              </div>
             </div>
           </div>
-        </div>
+        </template>
 
-        <button class="adv-btn" @click="openAdv">⚙ Advanced inputs — plants/m², losses, taxes, salaries…</button>
-
-        <button class="btn btn-primary btn-lg" @click="recalcNow" :disabled="busy">
-          <span v-if="!busy">↻ Recalculate</span><span v-else class="spin">Calculating…</span>
-        </button>
-        <div class="recalc-note"><span class="pulse" :class="{busy}"></span><span>{{ busy?'Recalculating…':'Results update as you edit. Press Enter or Recalculate to force it.' }}</span></div>
+        <button class="adv-btn" @click="openAdv">⚙ Advanced inputs — biology, losses, taxes, labour, climate control… <span v-if="advCount">({{ advCount }} changed)</span></button>
+        <div class="recalc-note"><span class="pulse" :class="{busy:risk.running}"></span><span>{{ risk.running?'Running the risk simulation…':'Results and risk update as you edit.' }}</span></div>
       </div>
 
       <!-- results -->
@@ -794,24 +938,80 @@ createApp({
         <div v-if="err" class="err-box">{{ err }}</div>
         <div class="hero">
           <div class="hero-row">
-            <div><div class="npv-label">Net Present Value · 10 years</div>
-              <div class="npv-num" :class="res.npv>=0?'pos':'neg'">{{ money(res.npv) }}</div></div>
+            <div><div class="npv-label">Net Present Value · 10 years · base case</div>
+              <div class="npv-num" :class="res.npv>=0?'pos':'neg'">{{ money(res.npv) }}</div>
+              <div class="verdict-sub" style="text-align:left" v-if="res.ccy && res.ccy!=='USD' && res.npvLocal!==null">≈ {{ localMoney(res.npvLocal,res.ccy) }}</div></div>
             <div>
-              <div class="verdict-chip" :class="res.verdict==='YES'?'yes':'no'">{{ res.verdict==='YES'?'✓ Commercially viable':'✕ Not yet viable' }}</div>
-              <div class="verdict-sub" v-if="res.payback_years">Payback ≈ {{ res.payback_years.toFixed(1) }} yrs</div>
+              <div class="verdict-chip" :class="res.verdict==='YES'?'yes':'no'">{{ res.verdict==='YES'?'✓ Pays back in the base case':'✕ Does not pay back in the base case' }}</div>
+              <div class="verdict-sub" v-if="res.payback!==null">Discounted payback ≈ {{ res.payback.toFixed(1) }} yrs</div>
               <div class="verdict-sub" v-else>No payback within 10 yrs</div>
             </div>
           </div>
         </div>
         <div class="stats">
-          <div class="stat"><div class="k">Investment</div><div class="v">{{ money(res.total_investment) }}</div></div>
-          <div class="stat"><div class="k">Gross Revenue</div><div class="v">{{ money(res.gross_revenue) }}</div><div class="u">/yr steady</div></div>
-          <div class="stat"><div class="k">WACC</div><div class="v">{{ (res.wacc*100).toFixed(1) }}<span class="u">%</span></div></div>
-          <div class="stat" v-if="res.productivity_factor!=null"><div class="k">Productivity</div><div class="v">{{ res.productivity_factor.toFixed(2) }}<span class="u">×</span></div><div class="u">from equipment</div></div>
-          <div class="stat"><div class="k">Energy + Water</div><div class="v">{{ money(-res.waterfall['Energy Costs']-res.waterfall['Water Costs']) }}</div><div class="u">climate /yr</div></div>
+          <div class="stat"><div class="k">Investment</div><div class="v">{{ money(res.investment) }}</div><div class="u">year 0</div></div>
+          <div class="stat"><div class="k">Revenue</div><div class="v">{{ money(res.revenue) }}</div><div class="u">per year, from year 2</div></div>
+          <div class="stat"><div class="k">Production</div><div class="v">{{ (res.kgCrop/1000).toFixed(1) }}<span class="u"> t crop</span></div><div class="u">{{ (res.kgFish/1000).toFixed(1) }} t fish per year</div></div>
+          <div class="stat"><div class="k">Return (IRR)</div><div class="v">{{ res.irr===null?'—':(res.irr*100).toFixed(1) }}<span class="u" v-if="res.irr!==null">%</span></div><div class="u">discount rate {{ (res.wacc*100).toFixed(1) }}% real</div></div>
+          <div class="stat"><div class="k">Energy + Water</div><div class="v">{{ money(res.energy+res.water) }}</div><div class="u">per year</div></div>
         </div>
+
+        <!-- Monte Carlo -->
+        <div class="card risk-card">
+          <h3>How sure is this? <span class="tag">Monte Carlo · {{ META.runs||5000 }} runs of the model</span></h3>
+          <div v-if="!risk.stats" class="risk-wait">
+            <div class="bar"><div class="fill" :style="{width:(risk.progress*100)+'%'}"></div></div>
+            <div class="log-empty">Recalculating the farm {{ (5000).toLocaleString() }} times with prices, yields and costs drawn from their observed ranges…</div>
+          </div>
+          <div v-else :class="{stale:risk.stale}">
+            <div class="risk-top">
+              <div class="risk-p">
+                <div class="big" :class="riskVerdict.cls">{{ (risk.stats.pPositive*100).toFixed(risk.stats.pPositive>0&&risk.stats.pPositive<0.1?1:0) }}%</div>
+                <div class="lbl">chance of a positive NPV</div>
+              </div>
+              <div class="risk-txt">
+                <div class="verdict-chip" :class="riskVerdict.cls">{{ riskVerdict.text }}</div>
+                <p>In 9 of 10 scenarios the NPV lands between <strong :class="risk.stats.p5>=0?'pos':'neg'">{{ money(risk.stats.p5) }}</strong> and <strong :class="risk.stats.p95>=0?'pos':'neg'">{{ money(risk.stats.p95) }}</strong>; the middle outcome is <strong :class="risk.stats.p50>=0?'pos':'neg'">{{ money(risk.stats.p50) }}</strong>.</p>
+              </div>
+            </div>
+            <svg v-if="riskChart" :viewBox="'0 0 '+riskChart.W+' '+riskChart.H" preserveAspectRatio="xMidYMid meet" style="width:100%;margin-top:.4rem">
+              <rect v-for="b in riskChart.bars" :key="b.i" :x="b.x" :y="b.y" :width="b.w" :height="b.h" rx="2" :class="b.pos?'hb-pos':'hb-neg'"/>
+              <line :x1="8" :x2="riskChart.W-8" :y1="riskChart.base" :y2="riskChart.base" stroke="#C9D6D4" stroke-width="1"/>
+              <g v-if="riskChart.zero!==null">
+                <line class="zero-line" :x1="riskChart.zero" :x2="riskChart.zero" :y1="riskChart.top-8" :y2="riskChart.base"/>
+                <text class="axis-txt" :x="riskChart.zero" :y="riskChart.top-10" text-anchor="middle">$0</text>
+              </g>
+              <g v-if="riskChart.baseX!==null">
+                <line :x1="riskChart.baseX" :x2="riskChart.baseX" :y1="riskChart.top+4" :y2="riskChart.base" stroke="#0E7C8B" stroke-width="2"/>
+                <text class="axis-txt" :x="riskChart.baseX" :y="riskChart.top" :text-anchor="riskChart.baseX>riskChart.W-70?'end':'start'" style="fill:#0E7C8B;font-weight:600" dx="3">base case</text>
+              </g>
+              <line :x1="riskChart.p5" :x2="riskChart.p95" :y1="riskChart.bandY" :y2="riskChart.bandY" stroke="#0A2A32" stroke-width="3" stroke-linecap="round"/>
+              <circle :cx="riskChart.p50" :cy="riskChart.bandY" r="5" fill="#fff" stroke="#0A2A32" stroke-width="2.5"/>
+              <text class="axis-txt" :x="riskChart.p5" :y="riskChart.bandY+17" text-anchor="middle">{{ moneyK(risk.stats.p5) }}</text>
+              <text class="axis-txt" :x="riskChart.p50" :y="riskChart.bandY+17" text-anchor="middle" style="font-weight:700">{{ moneyK(risk.stats.p50) }}</text>
+              <text class="axis-txt" :x="riskChart.p95" :y="riskChart.bandY+17" text-anchor="middle">{{ moneyK(risk.stats.p95) }}</text>
+              <text v-for="t in riskChart.ticks" :key="t.a" class="axis-txt" :x="t.x" :y="riskChart.base-4" :text-anchor="t.a" style="opacity:.7">{{ t.t }}</text>
+            </svg>
+            <div class="risk-legend">Bars: how often each NPV occurred · thick line: the 5th to 95th percentile, dot = median</div>
+            <div class="risk-stats">
+              <div><span>Mean</span><strong>{{ money(risk.stats.mean) }}</strong></div>
+              <div><span>Std. deviation</span><strong>{{ money(risk.stats.sd) }}</strong></div>
+              <div><span>Worst 5% on average</span><strong>{{ money(risk.stats.cvar5) }}</strong></div>
+              <div><span>Best case seen</span><strong>{{ money(risk.stats.max) }}</strong></div>
+            </div>
+            <details class="risk-inputs">
+              <summary>What varies between the runs ({{ res.risks.filter(r=>r.on).length }} uncertain inputs, plus the yearly crop and fish prices)</summary>
+              <table class="log-tbl">
+                <thead><tr><th>Input</th><th>Range around the base value</th></tr></thead>
+                <tbody><tr v-for="r in res.risks" :key="r.name" :style="r.on?null:'opacity:.55'"><td>{{ riskLabel(r) }}</td><td>{{ riskRange(r) }}</td></tr></tbody>
+              </table>
+              <p class="log-empty" style="margin-top:.5rem">Ranges come from published studies and price series (sources in the model's Risk_Analysis sheet). Crop price and yield ranges follow the crop you chose. Each run also moves the crop and fish prices from year to year. These are the workbook's own 5,000 runs, so the numbers can be checked against Excel.</p>
+            </details>
+          </div>
+        </div>
+
         <div class="card">
-          <h3>Accumulated value over time <span class="tag">discounted, cumulative</span></h3>
+          <h3>Accumulated value over time <span class="tag">base case · discounted, cumulative</span></h3>
           <svg v-if="valPath" :viewBox="'0 0 '+valPath.W+' '+valPath.H" preserveAspectRatio="xMidYMid meet" style="width:100%">
             <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#17B0C4" stop-opacity="0.35"/><stop offset="100%" stop-color="#17B0C4" stop-opacity="0.02"/></linearGradient></defs>
@@ -826,19 +1026,17 @@ createApp({
           </svg>
         </div>
         <div class="card">
-          <h3>Where the money goes <span class="tag">year 10, per year</span></h3>
+          <h3>Where the money goes <span class="tag">year 10</span></h3>
           <div class="wf-legend" v-if="revSegs.length">
             <span class="li" v-for="s in revSegs" :key="s.cls"><span class="sw" :class="'sw-'+s.cls"></span>{{ s.label }} · {{ money(s.val) }}</span>
           </div>
           <div class="wf-row" v-for="(v,k) in res.waterfall" :key="k">
-            <div class="wf-name" :class="{total:k==='Free Cash Flow'}">{{ k }}</div>
+            <div class="wf-name" :class="{total:k==='Free cash flow'}">{{ k }}</div>
             <div class="wf-track">
-              <div v-if="k==='Gross Revenue' && revSegs.length" class="wf-stack" :style="{width:(Math.abs(v)/wfMax*100)+'%'}">
-                <div v-for="s in revSegs" :key="s.cls" class="wf-seg" :class="s.cls"
-                     :style="{width:(s.w/(Math.abs(v)/wfMax*100)*100)+'%'}"
-                     :title="s.label+': '+money(s.val)"></div>
+              <div v-if="k==='Revenue' && revSegs.length" class="wf-stack" :style="{width:(Math.abs(v)/wfMax*100)+'%'}">
+                <div v-for="s in revSegs" :key="s.cls" class="wf-seg" :class="s.cls" :style="{width:s.w+'%'}" :title="s.label+': '+money(s.val)"></div>
               </div>
-              <div v-else class="wf-fill" :class="k==='Free Cash Flow'?'total':(v>=0?'pos':'neg')" :style="{width:(Math.abs(v)/wfMax*100)+'%'}"></div>
+              <div v-else class="wf-fill" :class="k==='Free cash flow'?'total':(v>=0?'pos':'neg')" :style="{width:(Math.abs(v)/wfMax*100)+'%'}"></div>
             </div>
             <div class="wf-val" :class="v>=0?'pos':'neg'">{{ money(v) }}</div>
           </div>
@@ -847,12 +1045,11 @@ createApp({
         <!-- scenario log -->
         <div class="card">
           <div class="log-head">
-            <h3 style="margin-bottom:0">Scenario log <span class="tag">every recalculation</span></h3>
+            <h3 style="margin-bottom:0">Scenario log <span class="tag">every change you make</span></h3>
             <button v-if="log.length" class="log-clear" @click="clearLog">clear</button>
           </div>
-          <p v-if="!log.length" class="log-empty" style="margin-top:.8rem">Adjust anything — each change is recorded here with its NPV, payback and investment.</p>
-          <table v-else class="log-tbl" style="margin-top:.8rem">
-            <thead><tr><th>Change</th><th>NPV</th><th>Payback</th><th>Investment</th><th>Energy /yr</th><th>Water /yr</th></tr></thead>
+          <table class="log-tbl" style="margin-top:.8rem">
+            <thead><tr><th>Change</th><th>NPV</th><th>Chance NPV &gt; 0</th><th>Payback</th><th>Investment</th></tr></thead>
             <tbody>
               <tr v-for="(s,i) in log" :key="s.n" :class="{cur:i===0}">
                 <td>
@@ -863,16 +1060,15 @@ createApp({
                   </span>
                 </td>
                 <td class="log-npv" :class="s.npv>=0?'pos':'neg'">{{ money(s.npv) }}</td>
-                <td>{{ s.payback ? s.payback.toFixed(1)+' yr' : '—' }}</td>
+                <td>{{ s.pPos===null ? '…' : (s.pPos*100).toFixed(0)+'%' }}</td>
+                <td>{{ s.payback!==null ? s.payback.toFixed(1)+' yr' : '—' }}</td>
                 <td>{{ money(s.investment) }}</td>
-                <td class="log-util">{{ money(s.energy) }}</td>
-                <td class="log-util">{{ money(s.water) }}</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
-      <div class="results" v-else><div class="hero"><div class="npv-label">Calculating…</div></div></div>
+      <div class="results" v-else><div class="hero"><div class="npv-label">{{ err || 'Calculating…' }}</div></div></div>
     </div>
 
     <!-- Advanced inputs modal -->
@@ -881,17 +1077,29 @@ createApp({
         <div class="modal-head">
           <div>
             <h3>Advanced inputs</h3>
-            <p>These are the model's red-font assumptions. Changed values are highlighted.</p>
+            <p>The model's own assumptions. Hover a name for its explanation; changed values are highlighted.</p>
           </div>
           <button class="modal-x" @click="closeAdv">×</button>
         </div>
         <div class="modal-body">
+          <input class="adv-search" v-model="advFilter" placeholder="Filter, e.g. greenhouse, tax, worker…"/>
+          <div class="adv-grp" v-if="!advFilter">
+            <div class="adv-grp-name">Options</div>
+            <div class="adv-grid">
+              <div class="adv-f" v-for="c in advChoices" :key="c.name">
+                <label :title="c.help">{{ c.label }}</label>
+                <select v-model="advDraft[c.name]" :class="{changed:advChanged(c.name)}">
+                  <option v-for="o in c.options" :key="o" :value="o">{{ o }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
           <div v-for="(items,grp) in advGroups" :key="grp" class="adv-grp">
             <div class="adv-grp-name">{{ grp }}</div>
             <div class="adv-grid">
               <div class="adv-f" v-for="a in items" :key="a.key">
-                <label>{{ a.label }} <span class="u" v-if="a.unit">({{ a.unit }})</span></label>
-                <input type="number" :step="a.step" v-model.number="advDraft[a.key]"
+                <label :title="a.help">{{ a.label }} <span class="u" v-if="a.unit">({{ a.unit }})</span></label>
+                <input type="number" step="any" v-model.number="advDraft[a.key]"
                        :class="{changed:advChanged(a.key)}" @keyup.enter="applyAdv"/>
               </div>
             </div>
@@ -905,10 +1113,11 @@ createApp({
       </div>
     </div>
 
-    <div class="foot">Powered by your live aquaponics model · <a href="https://aquaponics.dev">aquaponics.dev</a><br/>Climate: Open-Meteo ERA5 · 3-year average</div>
+    <div class="foot">Calculated in your browser from the aquaponics investment model ({{ META.workbook }}) · <a href="https://aquaponics.dev">aquaponics.dev</a><br/>All amounts in US$, in real terms · Climate: ERA5 via Open-Meteo, NASA POWER</div>
   </div>
 `
 }).mount('#app');
+
 
 </script>
 </body>
