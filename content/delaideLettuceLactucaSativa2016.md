@@ -10,8 +10,6 @@ tags:
   - Type/Quasi-experiment
   - Region/Europe
   - Plant/Lettuce
-status: unread
-quality: ok
 ---
 
 # Lettuce (Lactuca sativa L. var. Sucrine) Growth Performance in Complemented Aquaponic Solution Outperforms Hydroponics
@@ -24,15 +22,9 @@ quality: ok
 * **Affiliation:** Integrated and Urban Plant Pathology Laboratory, Universite de Liege, Gembloux, Belgium (Delaide, Jijakli); Biobased Chemistry & Technology, Wageningen University & Research, The Netherlands (Goddek); Geography and Environment, University of Southampton, UK (Gott); Statistics, Informatics, and Applied Modelling Unit, Dept. AGROBIOCHEM, University of Liege, Gembloux, Belgium (Soyeurt)
 * **Journal:** Water 8 (2016) Article 467, Issue 10
 * **Date:** 10/2016
-* **Date added:** 2019-01-16
 * **DOI:** [10.3390/w8100467](https://doi.org/10.3390/w8100467)
 * **Funding:** COST Action FA1305 - The EU Aquaponics Hub (networking and publication support only; no research funding body stated) (Acknowledgments, p.9)
 * **URL:** https://doi.org/10.3390/w8100467
-* **PDF:** `Delaide et al. - 2016 - Lettuce (Lactuca sativa L. var. Sucrine) Growth Pe.pdf`
-
-> [!tip] Opinion
->
-> Clean, tightly controlled greenhouse comparison with a genuinely interesting design (RAS water complemented up to hydroponic nutrient levels rather than just compared raw), and the leaf-mineral panel is a real strength. The main methodological weakness is that each of the three nutrient solutions was run through a single dedicated AeroFlo/NFT unit per trial — so treatment and system are fully confounded (pseudoreplication at the water/system level; only individual plants are replicated). The authors partly compensate by repeating the whole experiment as a second, independently-timed trial, which is good practice, but this is still not true spatial replication of the treatment. Worth citing for the CAP concept and the leaf nutrient dataset; treat the significance tests on shoot/root weight with the usual caveat for single-tank aquaponics-vs-hydroponics comparisons.
 
 ## Abstract
 
@@ -62,22 +54,22 @@ The authors ran two independent greenhouse trials (May-Sept 2015) comparing lett
 **This paper:** CAP produced ~39% more shoot fresh weight than HP in both trials (Trial 1: 136.28 vs 98.17 g/plant; Trial 2: 55.05 vs 39.64 g/plant), while AP and HP shoot weights did not differ significantly. Root fresh weight was similar between AP and CAP (both higher than HP), so the shoot:root ratio was similar for CAP and HP but significantly lower for AP.
 
 **Compared with:**
-- #todo [[Licamele 2009]] — PhD thesis reporting similar AP vs HP lettuce yields, cited as precedent (p.2)
-- #todo [[Pantanella et al. 2012]] — "Aquaponics vs. hydroponics: production and quality of lettuce crop", cited as precedent for similar AP/HP yields (p.2)
-- #todo [[Rakocy et al. 2004]] — UVI single-loop aquaponic nutrient targets used to formulate the AP treatment (Table 1)
-- #todo [[Burns et al. 2010]] — reported lettuce fresh weight halved under ~50% light reduction, used to explain the trial 1 vs trial 2 yield gap (p.8)
-- #todo [[Waterer and Bertelsen 2014]] — Bibb lettuce hydroponic biomass benchmark cited for comparison with the HP trial 1 result (p.8)
+- [[Licamele 2009]] — PhD thesis reporting similar AP vs HP lettuce yields, cited as precedent (p.2)
+- [[Pantanella et al. 2012]] — "Aquaponics vs. hydroponics: production and quality of lettuce crop", cited as precedent for similar AP/HP yields (p.2)
+- [[Rakocy et al. 2004]] — UVI single-loop aquaponic nutrient targets used to formulate the AP treatment (Table 1)
+- [[Burns et al. 2010]] — reported lettuce fresh weight halved under ~50% light reduction, used to explain the trial 1 vs trial 2 yield gap (p.8)
+- [[Waterer and Bertelsen 2014]] — Bibb lettuce hydroponic biomass benchmark cited for comparison with the HP trial 1 result (p.8)
 
 ## Water Nutrient Chemistry
 
-**This paper:** AP treatment had 4- to 14-fold lower macronutrient concentrations than HP/CAP depending on the element (see WARN-MINOR below), while micronutrient concentrations were broadly similar across treatments. Na+ was 6-9x higher in AP/CAP than HP because Na2CO3 was used for pH control in the RAS-derived solutions.
+**This paper:** AP treatment had 4- to 14-fold lower macronutrient concentrations than HP/CAP depending on the element, while micronutrient concentrations were broadly similar across treatments. Na+ was 6-9x higher in AP/CAP than HP because Na2CO3 was used for pH control in the RAS-derived solutions.
 
 **Compared with:**
-- #todo [[Santos et al. 2004]] — PO4-P uptake plateau above 20 mg/L in lettuce, cited to argue AP's lower P did not limit growth (p.8)
-- #todo [[Letey et al. 1982]] — no shoot/root weight difference in Romaine lettuce across 5-105 mg/L NO3-N, cited for the same argument (p.8)
-- #todo [[Hambly et al. 2015]] — characterises dissolved organic matter (humic-like, protein-like) accumulating in RAS water, cited as a candidate growth-promoting factor (p.9)
-- #todo [[Haghighi et al. 2012]] — humic acid improved lettuce N metabolism and photosynthesis in hydroponics, cited as supporting evidence for the DOM hypothesis (p.9)
-- #todo [[Mangmang et al. 2014]] — Azospirillum brasilense inoculation of lettuce on fish effluent increased IAA/chlorophyll/protein, cited as supporting evidence for the PGPR hypothesis (p.9)
+- [[Santos et al. 2004]] — PO4-P uptake plateau above 20 mg/L in lettuce, cited to argue AP's lower P did not limit growth (p.8)
+- [[Letey et al. 1982]] — no shoot/root weight difference in Romaine lettuce across 5-105 mg/L NO3-N, cited for the same argument (p.8)
+- [[Hambly et al. 2015]] — characterises dissolved organic matter (humic-like, protein-like) accumulating in RAS water, cited as a candidate growth-promoting factor (p.9)
+- [[Haghighi et al. 2012]] — humic acid improved lettuce N metabolism and photosynthesis in hydroponics, cited as supporting evidence for the DOM hypothesis (p.9)
+- [[Mangmang et al. 2014]] — Azospirillum brasilense inoculation of lettuce on fish effluent increased IAA/chlorophyll/protein, cited as supporting evidence for the PGPR hypothesis (p.9)
 
 ## Leaf Nutrient Content
 
@@ -85,57 +77,8 @@ The authors ran two independent greenhouse trials (May-Sept 2015) comparing lett
 
 **Compared with:** (no external comparison given by the authors for this dataset — internal treatment comparison only)
 
-## Extraction notes
-
-**Type classification (judgment call):** Classified `quasi-experiment` rather than `experiment`. The paper has defined treatments, replication at the plant level, and formal ANOVA/Duncan tests — but each treatment (HP, AP, CAP) was assigned to exactly one AeroFlo/NFT system per trial, with no stated randomisation of treatment-to-system assignment and no system-level (spatial) replicate within a trial. The two temporally separate trials are a form of repetition but not true replication of the treatment unit. Per SCHEMA.md's decision rule ("Randomised treatments with replication? ... Treatments without randomisation or true replication -> quasi-experiment"), this fits quasi-experiment. Still eligible for trials.csv per SCHEMA.md.
-
-**Fish/tilapia tagging (judgment call):** `Meta/Fish/` tag NOT applied. The RAS water source was an already-running tilapia RAS; no fish parameters (stocking density, FCR, growth, survival) were measured or manipulated as part of this study — the fish system was a pre-existing water source, not an experimental subject. Per CLAUDE.md ("Only tag an organism if the paper studied it"), tilapia was not experimentally studied here.
-
-**WARN-MATERIAL — "39% growth rate increase" scope.** Abstract (p.1): "the shoot weight of the CAP treatment showed a significant (p<0.05) growth rate increase of 39% on average compared to the HP and AP treatments." Results, section 3.1 (p.4): "For both trials, the shoot weight of the CAP treatment showed a 39% higher growth rate compared to the HP treatment" (AP not mentioned here). Recomputing from Table 2 raw LS means (p.4) confirms 39% describes CAP-vs-HP only: Trial 1 (136.28-98.17)/98.17 = 38.8%; Trial 2 (55.05-39.64)/39.64 = 38.9%. CAP-vs-AP is actually much larger: Trial 1 (136.28-80.55)/80.55 = 69.2%; Trial 2 (55.05-35.72)/35.72 = 54.1%. Recorded: the raw Table 2 means only (unambiguous, no cell required a choice). The abstract's claim that the 39% figure applies "compared to the HP and AP treatments" is an imprecise overgeneralization not supported by the paper's own table; readers citing "39% vs AP" from the abstract would be citing a number the paper's own data contradicts. Affects interpretation/citation only, not any extracted cell.
-
-**WARN-MINOR — "four- to ten-fold lower" macronutrients claim.** Discussion (p.5): "Depending on the nutritive mineral, AP treatment had four- to ten-fold lower macronutrient concentrations compared to the other treatments." Recomputing ratios from the paper's own Table 4 (trial 2, HP/AP): TAN ~13.2x (23.95/1.82) and Ca ~14.0x (205.68/14.72) exceed the stated ten-fold ceiling; PO4-P ~6.5x, SO4-S ~8.7x, K ~4.1x, Mg ~5.9x, NO3-N ~3.8-4.3x fall inside the stated range. No cell affected — Table 4 raw values are recorded directly in trials.csv/plant.csv regardless of this prose summary's imprecision.
-
-**[not reported] / [unclear] fields, grouped:**
-- Fish: species (only "tilapia" stated), stocking density, FCR, SGR, fish size, survival, weight gain, fish trial duration — the fish system was not part of this study's design (pre-existing RAS used only as water source); see quality/tagging note above.
-- Feed N/P/K composition of the source RAS feed (only protein 40%, lipid 12%, sugar 3.7% given) — [not reported].
-- Water recycle flow rate (L/min) — [not reported], only "constantly recirculated by a submersible pump" stated.
-- Daily water exchange rate as a % — [not reported]; the paper states a full weekly replacement of the 100 L solution instead, which is not the same unit.
-- Plants/m2 — [not reported] as an explicit density; the paper states "four NFT channels containing seven holes each" in a 1 m2 area (p.3), which would multiply to 28, but this is not derived per the no-derivation rule.
-- Plant height, leaf count, SPAD, dry matter %, tissue nitrate — [not reported]; the paper reports full leaf mineral panel (P,K,Ca,Mg,S,Na,Fe,B,Cu,Zn,Mn,Mo) but not NO3 in tissue.
-- NO2-N in water — [not reported] anywhere in the paper.
-- Water DO in Trial 1 — explicitly "missing data" per the paper's own Table 3 footnote (not silence, an acknowledged gap).
-- Water classification, Fish Category, pHOptimal, FUE AP/HYD, WUE — [not reported] / no column definition given by the paper.
-
-**NO COLUMN items (see out/delaideLettuceLactucaSativa2016.trials.csv Experimental Remarks for full per-row detail):**
-- Root fresh weight and Log10(shoot:root) per treatment per trial (Table 2) — no dedicated column in the 87-col schema.
-- Full water micronutrient panel from Table 4 (Fe, B, Cu, Zn, Mn, Mo, Na, plus PO4-P, SO4-S, K, Ca, Mg) beyond TAN and NO3-N, trial 2 only.
-- HP (hydroponic control) water chemistry values themselves (pH, EC, DO, water temperature, TAN, NO3-N) — the schema's water-quality columns are scoped to "the aquaponic loop," so HP's own values are cross-referenced in remarks rather than given a column.
-- Environmental conditions: greenhouse air temperature and relative humidity (Table 3) beyond the "Average room Temperature" column, and total accumulated solar radiant exposure (316.21 MJ/m2 trial 1 vs 180.94 MJ/m2 trial 2), used by the authors to explain the roughly two-fold yield difference between trials.
-
-**No water panel excluded from plant.csv.** The full leaf mineral panel (Table 5) was routed to plant.csv as `mineral` category rows; the water-chemistry panel (Table 4) was routed to trials.csv per SCHEMA.md, not to plant.csv — nothing water-related was dropped as "too valuable to discard."
-
-## Citations to chase
-
-- [ ] #todo Licamele (2009) — PhD thesis, biomass/nutrient dynamics in aquaponics, cited as precedent for similar AP/HP lettuce yields
-- [ ] #todo Pantanella, Cardarelli, Colla, Rea, Marcucci (2012) — Aquaponics vs. hydroponics lettuce production/quality, Acta Hortic.
-- [ ] #todo Rakocy, Shultz, Bailey, Thoman (2004) — UVI aquaponic tilapia/basil nutrient targets used to formulate the AP treatment
-- [ ] #todo Burns, Zhang, Turner, Edmondson (2010) — light intensity effect on lettuce nitrate accumulation/yield, used to explain the trial 1 vs 2 gap
-- [ ] #todo Waterer & Bertelsen (2014) — Bibb lettuce hydroponic biomass benchmark
-- [ ] #todo Santos et al. (2004) — PO4-P uptake threshold in lettuce
-- [ ] #todo Letey, Jarrell, Valoras (1982) — NO3-N concentration range effect on Romaine lettuce growth
-- [ ] #todo Hambly, Arvin, Pedersen, Pedersen, Seredynska-Sobecka, Stedmon (2015) — dissolved organic matter characterisation in RAS water
-- [ ] #todo Haghighi, Kafi, Fang (2012) — humic acid effect on lettuce N metabolism/photosynthesis
-- [ ] #todo Mangmang, Deaker, Rogers (2014) — Azospirillum brasilense inoculation of lettuce on fish effluent
-- [ ] #todo Goddek, Espinal, Delaide, Jijakli, Schmautz, Wuertz, Keesman (2016) — DAPS system dynamics design, companion paper in this vault ([[Goddek et al. 2016]])
-
----
-*Source: `Delaide et al. - 2016 - Lettuce (Lactuca sativa L. var. Sucrine) Growth Pe.pdf`*
-
----
-
 ## Data Tables
 
-> [!note] Structured data extracted from this paper into the vault's `trials.csv` / `plant_measurements.csv` datasets. Fields the paper didn't report are omitted. [Download the full datasets](/trials.csv) ([measurements](/plant_measurements.csv)).
 
 ### Trial Parameters
 
@@ -206,8 +149,6 @@ The authors ran two independent greenhouse trials (May-Sept 2015) comparing lett
 | AP | 136.28 |
 | HYD | 98.17 |
 
-**Experimental Remarks:** TRIAL DEFINITION: T1 = complemented aquaponic (CAP) treatment, trial 1 (started 21 May 2015, 36-day cycle). Paired control = HP (hydroponic) trial 1, values in HYD column. \| Root fresh weight (NO COLUMN): CAP trial1 = 4.86 g/plant (a), HP trial1 = 3.58 g/plant (b), AP trial1 = 5.80 g/plant (a) (Table 2, p.4). Log10(Shoot:Root): CAP=1.47(a), HP=1.47(a), AP=1.14(b). \| HP (control) water chemistry (NO COLUMN, Aq pH/DO/EC/Water T columns represent this row's own AP-type loop only): HP trial1 pH=5.73 +/- 0.45 (N=14); EC=2453 +/- 206 uS/cm (N=7); Water T=21.07 +/- 1.28 (N=10); DO missing data (Table 3 footnote). \| UNIT CONVERSION ONLY: coordinates 50 deg 33' N, 4 deg 41' E -> 50.55, 4.6833 decimal (p.2). EC 2606 +/- 297 uS/cm -> 2.606 +/- 0.297 dS/m (Table 3, p.5). \| WARN-MATERIAL Growth rate increase: Abstract states CAP showed 'a significant... growth rate increase of 39% on average compared to the HP and AP treatments.' Results (p.4, sec 3.1) state 'the shoot weight of the CAP treatment showed a 39% higher growth rate compared to the HP treatment' (AP not mentioned in this specific claim). Recomputation from Table 2 raw means confirms 39% for CAP vs HP (Trial1: (136.28-98.17)/98.17=38.8%; Trial2: (55.05-39.64)/39.64=38.9%), but CAP vs AP is actually much larger (Trial1: (136.28-80.55)/80.55=69.2%; Trial2: (55.05-35.72)/35.72=54.1%). Recorded: raw Table 2 means only (unambiguous, no cell required a choice); the abstract's framing that 39% applies compared to HP AND AP is an imprecise overgeneralization not supported by the paper's own numbers. Affects narrative interpretation only. \| Fish block: no fish trial was conducted in this study; RAS water was sourced from a pre-existing, already-running tilapia RAS (species not specified) used only as a water source, so Initial Stock density/FCR/SGR/% of body weight/Fish size initial and final/Total Feed/Fish biomass created/Fish survival rate/Fish weight gain/Fish trial duration are NA. Feed composition of the source RAS (40% protein, 12% lipid, 3.7% sugar; Omegabaars, Lambers-Seghers) is reported as background (p.3) and recorded where a column exists (Protein=40; feed N/P/K composition not reported=NR). Judgment call, see Extraction notes in the .md file. \| Plants/m2 NOT derived: paper states 'four NFT channels containing seven holes each' in a 1 m2 planting area (p.3), which multiplies to 28, but this exact density figure is never stated by the authors and is not recorded as a derived cell; left NR. Daily Water exchange rate NR: paper states solutions were fully replaced with fresh 100 L weekly (p.3), not expressed as a daily % rate; not derived.
-
 #### delaideLettuceLactucaSativa2016-T2
 
 **Fish**
@@ -274,8 +215,6 @@ The authors ran two independent greenhouse trials (May-Sept 2015) comparing lett
 | Replicates (n) | 25 |
 | AP | 80.55 |
 | HYD | 98.17 |
-
-**Experimental Remarks:** TRIAL DEFINITION: T2 = aquaponic (AP) treatment, trial 1. Paired control = HP trial 1 (same HYD values as T1, repeated per schema convention since HP is the shared control for all treatments within a trial). \| Root fresh weight (NO COLUMN): AP trial1=5.80(a); HP trial1=3.58(b); CAP trial1=4.86(a) (Table2, p.4). Log10(Shoot:Root): AP=1.14(b), lowest of the three - AP had proportionally more root than shoot vs HP/CAP. \| HP water chemistry cross-ref (NO COLUMN): same as T1 remarks (trial1 HP pH=5.73 +/- 0.45 N=14; EC=2453 +/- 206 uS/cm N=7; WaterT=21.07 +/- 1.28 N=10; DO missing). \| UNIT CONVERSION ONLY: coordinates 50 deg 33' N, 4 deg 41' E -> 50.55, 4.6833 decimal (p.2). EC 823 +/- 163 uS/cm -> 0.823 +/- 0.163 dS/m. \| Same WARN-MATERIAL as T1 re: abstract 39% claim - see T1 remarks for full evidence. For this AP row specifically: the paper's finding was 'AP and HP treatments exhibited similar (p>0.05) plant growth' (Abstract), confirmed by Table2 letter-groups (AP and HP share letter b, trial1 shoot weight; both b, trial2) - this comparison is NOT part of the 39% dispute. \| Fish block: no fish trial was conducted in this study; RAS water was sourced from a pre-existing, already-running tilapia RAS (species not specified) used only as a water source, so Initial Stock density/FCR/SGR/% of body weight/Fish size initial and final/Total Feed/Fish biomass created/Fish survival rate/Fish weight gain/Fish trial duration are NA. Feed composition of the source RAS (40% protein, 12% lipid, 3.7% sugar; Omegabaars, Lambers-Seghers) is reported as background (p.3) and recorded where a column exists (Protein=40; feed N/P/K composition not reported=NR). Judgment call, see Extraction notes in the .md file. \| Plants/m2 NOT derived: paper states 'four NFT channels containing seven holes each' in a 1 m2 planting area (p.3), which multiplies to 28, but this exact density figure is never stated by the authors and is not recorded as a derived cell; left NR. Daily Water exchange rate NR: paper states solutions were fully replaced with fresh 100 L weekly (p.3), not expressed as a daily % rate; not derived.
 
 #### delaideLettuceLactucaSativa2016-T3
 
@@ -347,8 +286,6 @@ The authors ran two independent greenhouse trials (May-Sept 2015) comparing lett
 | AP | 55.05 |
 | HYD | 39.64 |
 
-**Experimental Remarks:** TRIAL DEFINITION: T3 = complemented aquaponic (CAP) treatment, trial 2 (started 20 Aug 2015, 36-day cycle). Paired control = HP trial 2. \| Root fresh weight (NO COLUMN): CAP trial2=1.71(a); HP trial2=1.08(b); AP trial2=1.52(a) (Table2). Log10(Shoot:Root): CAP=1.52(a), HP=1.53(a), AP=1.39(b). \| Water micronutrients not in schema (NO COLUMN, Table 4, trial2, mg/L, CAP column): Fe3+ 4.40 +/- 0.20; B3+ 0.59 +/- 0.03; Cu+ 0.12 +/- 0.01; Mn2+ 0.66 +/- 0.06; Mo+ 0.33 +/- 0.02; Zn2+ 0.16 +/- 0.03; Na+ 71.67 +/- 18.24; PO4-P 52.66 +/- 2.42; SO4-S 66.72 +/- 6.97; K+ 219.31 +/- 39.46; Ca2+ 175.09 +/- 14.87; Mg2+ 43.02 +/- 4.44 (Table4, p.6). \| HP water chemistry cross-ref (NO COLUMN): HP trial2 pH=5.77 +/- 0.34 (N=20); EC=2418 +/- 140 uS/cm (N=9); DO=7.14 +/- 0.53 (N=10); WaterT=20.96 +/- 1.26 (N=16); TAN=23.95 +/- 2.51 (N=6); NO3-N=193.29 +/- 12.35 (N=6) (Table3/4, trial2). \| Leaf mineral content (Table 5, trial2 only) routed to plant.csv (out/delaideLettuceLactucaSativa2016.plant.csv), not duplicated here. \| UNIT CONVERSION ONLY: coordinates 50 deg 33' N, 4 deg 41' E -> 50.55, 4.6833 decimal (p.2). EC 2493 +/- 116 uS/cm -> 2.493 +/- 0.116 dS/m. \| WARN-MINOR Text (p.5) states AP treatment had 'four- to ten-fold lower macronutrient concentrations compared to the other treatments,' but recomputing ratios from the paper's own Table 4 (trial 2, HP/AP) gives TAN approx 13.2x (23.95/1.82) and Ca approx 14.0x (205.68/14.72), both exceeding the stated ten-fold upper bound; PO4-P approx 6.5x, SO4-S approx 8.7x, K approx 4.1x, Mg approx 5.9x, NO3-N approx 3.8-4.3x fall within the stated range. No cell affected - Table 4 raw values are recorded directly regardless of the prose summary's imprecision. \| Same WARN-MATERIAL as T1 re: 39% claim, see T1 remarks. \| Fish block: no fish trial was conducted in this study; RAS water was sourced from a pre-existing, already-running tilapia RAS (species not specified) used only as a water source, so Initial Stock density/FCR/SGR/% of body weight/Fish size initial and final/Total Feed/Fish biomass created/Fish survival rate/Fish weight gain/Fish trial duration are NA. Feed composition of the source RAS (40% protein, 12% lipid, 3.7% sugar; Omegabaars, Lambers-Seghers) is reported as background (p.3) and recorded where a column exists (Protein=40; feed N/P/K composition not reported=NR). Judgment call, see Extraction notes in the .md file. \| Plants/m2 NOT derived: paper states 'four NFT channels containing seven holes each' in a 1 m2 planting area (p.3), which multiplies to 28, but this exact density figure is never stated by the authors and is not recorded as a derived cell; left NR. Daily Water exchange rate NR: paper states solutions were fully replaced with fresh 100 L weekly (p.3), not expressed as a daily % rate; not derived.
-
 #### delaideLettuceLactucaSativa2016-T4
 
 **Fish**
@@ -418,8 +355,6 @@ The authors ran two independent greenhouse trials (May-Sept 2015) comparing lett
 | Replicates (n) | 25 |
 | AP | 35.72 |
 | HYD | 39.64 |
-
-**Experimental Remarks:** TRIAL DEFINITION: T4 = aquaponic (AP) treatment, trial 2. Paired control = HP trial 2 (same HYD values as T3). \| Root fresh weight (NO COLUMN): AP trial2=1.52(a); HP trial2=1.08(b); CAP trial2=1.71(a). Log10(Shoot:Root): AP=1.39(b). \| Water micronutrients (NO COLUMN, Table4 trial2, AP column, mg/L): Fe3+ 3.47 +/- 1.05; B3+ 0.47 +/- 0.13; Cu+ 0.09 +/- 0.03; Mn2+ 0.50 +/- 0.12 (N=4); Mo+ 0.32 +/- 0.10; Zn2+ 0.14 +/- 0.03; Na+ 49.73 +/- 20.98; PO4-P 7.83 +/- 0.52; SO4-S 10.99 +/- 1.17; K+ 59.51 +/- 7.89; Ca2+ 14.72 +/- 2.03; Mg2+ 7.36 +/- 0.64. \| HP water chemistry cross-ref (NO COLUMN): same as listed in T3 remarks. \| Leaf mineral content (Table5, trial2) routed to plant.csv. \| UNIT CONVERSION ONLY: coordinates 50 deg 33' N, 4 deg 41' E -> 50.55, 4.6833 decimal (p.2). EC 642 +/- 48 uS/cm -> 0.642 +/- 0.048 dS/m. \| Same WARN-MINOR (four-to-ten-fold claim) and WARN-MATERIAL (39% claim) as T3/T1 - see those remarks for full evidence. \| Fish block: no fish trial was conducted in this study; RAS water was sourced from a pre-existing, already-running tilapia RAS (species not specified) used only as a water source, so Initial Stock density/FCR/SGR/% of body weight/Fish size initial and final/Total Feed/Fish biomass created/Fish survival rate/Fish weight gain/Fish trial duration are NA. Feed composition of the source RAS (40% protein, 12% lipid, 3.7% sugar; Omegabaars, Lambers-Seghers) is reported as background (p.3) and recorded where a column exists (Protein=40; feed N/P/K composition not reported=NR). Judgment call, see Extraction notes in the .md file. \| Plants/m2 NOT derived: paper states 'four NFT channels containing seven holes each' in a 1 m2 planting area (p.3), which multiplies to 28, but this exact density figure is never stated by the authors and is not recorded as a derived cell; left NR. Daily Water exchange rate NR: paper states solutions were fully replaced with fresh 100 L weekly (p.3), not expressed as a daily % rate; not derived.
 
 ### Plant Measurements
 

@@ -11,8 +11,6 @@ tags:
   - Region/NorthAmerica
   - Fish/Bluegill
   - Plant/Tomato
-status: unread
-quality: caution
 ---
 
 # Grafted and Nongrafted 'Cherokee Purple' Tomato Performance in Aquaponic and Hydroponic Greenhouse Production in Oklahoma
@@ -24,15 +22,9 @@ quality: caution
 * **Affiliation:** Department of Horticulture and Landscape Architecture, Oklahoma State University (Deer, Dunn, Hu); Department of Statistics, Oklahoma State University (Goad); Department of Natural Resource Ecology & Management, Oklahoma State University (Shoup)
 * **Journal:** HortScience 58 (2023) 1332-1340
 * **Date:** 11/2023
-* **Date added:** [not reported]
 * **DOI:** [10.21273/hortsci17248-23](https://doi.org/10.21273/hortsci17248-23)
 * **Funding:** [not reported]
 * **URL:** https://doi.org/10.21273/hortsci17248-23
-* **PDF:** `Deer et al. - 2023 - Grafted and Nongrafted 'Cherokee Purple' Tomato Pe.pdf`
-
-> [!tip] Opinion
->
-> A genuinely useful negative/mixed result (grafting helps vegetative vigor but not yield; hydroponics outyields aquaponics for this cultivar) with a real split-plot design and two years of replication, which is more rigorous than most single-season soilless comparisons. The main weakness for data extraction is that several headline biomass/yield outcomes (shoot/root fresh-dry weight, total/unmarketable fruit weight and number) had non-significant System x Graft interactions, so the paper only publishes main-effect tables -- the specific "aquaponic + grafted" or "aquaponic + nongrafted" cell values are never printed. That is a genuine reporting gap, not a fault of ours to paper over. The abstract also appears to mislabel which fruit-count variable was significant (see contradictions below).
 
 ## Abstract
 
@@ -80,40 +72,8 @@ Grafting increased stem diameter, leaf count (through Sept), stem height (Sept-O
 
 System x Graft interaction significant for B, Zn, P, S (Table 9-10). System main effect significant for K, Fe, Cu, Mn (hydroponics higher in K/Fe/Mn, aquaponics higher in Cu); graft main effect significant for Cu (grafted higher, pooled across system).
 
-## Citations to chase
-
-- [ ] #todo Armenta-Bojorquez et al. (2021) -- reported grafted tomato performed well in aquaponics (shrimp/tomato integrated system); direct comparator this paper cites as the only prior grafted-tomato-in-aquaponics study (p.1332)
-- [ ] #todo Roosta and Hamidpour (2011) -- tomato biomass increased in hydroponic over aquaponic systems from nutrient fertility; cited to explain this paper's leaf-count result (p.1335)
-- [ ] #todo Schmautz et al. (2016) -- tomato productivity/quality comparison of three hydroponic methods in aquaponics (p.1332)
-- [ ] #todo Suhl et al. (2016) -- intensive tomato production in aquaponics vs conventional hydroponics (p.1332)
-- [ ] #todo Pantanella et al. (2010) -- aquaponics vs hydroponics lettuce P content comparison, cited as precedent for this paper's P finding (p.1337)
-- [ ] #todo Dysko et al. (2009) -- nutrient solution pH effect on tomato yield/quality, cited to explain aquaponic yield shortfall (p.1336)
-
-## Extraction notes
-
-**WARN-MATERIAL fruit-number labelling.** Abstract (p.1332): "Total fruit number and weight were greater in hydroponic systems than in aquaponic systems by 35.4% and 30.4%, respectively." Results text (p.1336): "Hydroponic systems had more unmarketable fruit, by 35.4%, than aquaponic systems (Table 8). The total weight in the hydroponic systems was 30% greater than in the aquaponic systems." Table 7 (p.1336) significance levels: Total fruit no. System p=0.09 (not significant); Unmarketable fruit no. System p=0.05 (significant); Total fruit wt System p=0.05 (significant). The 35.4% figure the abstract attributes to "total fruit number" is, per the Results text and the significance table, actually the unmarketable fruit number difference -- total fruit number was not significant. Reconcilable: Results text and Table 7 agree with each other and against the abstract, so the abstract's variable label is treated as the error. No trials.csv cell is affected because the schema has no fruit-count column; this is recorded here for anyone citing the 35.4% figure. Total fruit weight (30.4%/30%, consistent between abstract and body, MINOR rounding only) is unaffected.
-
-**Interpretive note (not a numeric contradiction), Cu/graft/system specificity.** Abstract states "Grafting also increased the uptake of copper and sulfur in the aquaponic systems," implying a graft effect specific to the aquaponic system. Table 9 (p.1336) shows the System x Graft interaction for Cu at p=0.06 (not significant at the stated alpha=0.05); only the Graft main effect (pooled across both systems) is significant for Cu (Table 11, Grafted 24.3a vs Nongrafted 17.5b). Sulfur's interaction IS significant (p=0.01, Table 9) and Table 10 supports an aquaponic-specific effect for S. So the AP-specific framing is well supported for sulfur but not clearly supported by the reported interaction test for copper. No cell recorded incorrectly since plant.csv already carries the Cu value at the Graft-main-effect level with a note; flagged here for anyone using the abstract's stronger claim.
-
-**[not reported], grouped by field:**
-- Fish: Initial/final individual weight, survival rate, FCR, SGR, total feed weight, biomass created, fish trial duration (days) -- feeding was ad libitum and adjusted to NO3 accumulation rather than to a fixed ration or weighed total; no per-fish or per-tank weight data given at any timepoint.
-- Water chemistry: TAN/NH4-N and NO2-N trial means (only a combined "never exceeded 4 ppm" ceiling for NH3+NO2 together is given, not separable); Aq pH trial mean (only pre-production establishment-phase ranges given: 7.9-8.4, then adjusted to 6.8-7.0); Daily water exchange rate (aquaponic backwashing frequency given as "2x/week" but not as a % volume exchange); FUE AP, FUE HYD, WUE.
-- Plant: Days Plant after transplant (only calendar dates given, not day-counts referenced to a harvest event); Plants/m2 (bed area and plant spacing given but not row spacing, so plant density is not stated and not safely derivable); Plant height and Leaf count "at harvest" as single values -- only full monthly repeated-measures matrices exist (Tables 2-4), with no month identified by the paper as the harvest timepoint, so these were left NR rather than substituting the last-measured month (October).
-- Plant fresh weight / dry matter, and Total/Unmarketable fruit weight and number, at the AP-grafted / AP-nongrafted cell level: System x Graft interaction was not significant for any of these (Table 7, p=0.11-0.97), so the paper reports only System main effects (pooled across graft) and Graft main effects (pooled across system) -- no joint cell exists in the paper to record per trial. Recorded NR in trials.csv with the main-effect values placed in Experimental Remarks / plant.csv Notes instead of estimating the joint cell.
-- Funding, Date added: not stated anywhere in the PDF.
-
-**[unclear] fields:** none beyond the two items flagged above as WARN-MATERIAL / interpretive-only.
-
-**New tags introduced:** Meta/Fish/Bluegill, Meta/Plant/Tomato (both already existed in the wider vault's facet families per TAGS.md conventions; no new facet family created).
-
----
-*Source: `Deer et al. - 2023 - Grafted and Nongrafted 'Cherokee Purple' Tomato Pe.pdf`*
-
----
-
 ## Data Tables
 
-> [!note] Structured data extracted from this paper into the vault's `trials.csv` / `plant_measurements.csv` datasets. Fields the paper didn't report are omitted. [Download the full datasets](/trials.csv) ([measurements](/plant_measurements.csv)).
 
 ### Trial Parameters
 
@@ -131,7 +91,7 @@ System x Graft interaction significant for B, Zn, P, S (Table 9-10). System main
 
 | Field | Value |
 |---|---|
-| Water recycle | 201.6 L/min (UNIT CONVERSION ONLY: 12,096 L/h / 60, AquaPulse AP-IPP3200 pool pump) |
+| Water recycle | 201.6 L/min (12,096 L/h / 60, AquaPulse AP-IPP3200 pool pump) |
 | Water volume in the system | 575 (fish tank + filtration + grow beds combined, aquaponic system, p.1333) |
 | Water type | Untreated greenhouse tap water |
 | Dissolved Oxigen | 6-7 |
@@ -162,7 +122,7 @@ System x Graft interaction significant for B, Zn, P, S (Table 9-10). System main
 | Climate control | Y (Commercial-grade fans added to correct high-heat/humidity-induced edema during year 1 (p.1336); trellis lines and fans shaken weekly to aid pollination (p.1333)) |
 | Nutrient supplemented | Y (Aquaponic: fish-feed rate adjusted to NO3 accumulation, chelated iron, K/Mg carbonate (p.1333). Paired hydroponic: Masterblend 4N-7.9P-31.5K + calcium nitrate + magnesium sulfate, EC managed 0.8-2.3 mS/cm by growth stage (p.1333)) |
 | Equipment | AquaDyne AD1000 bead filter; AquaPulse AP-IPP3200 pool pump (aquaponic, 12,096 L/h); Vivosun 332567 underwater pump (paired hydroponic, 9828 L/h); HANNA HI9813-61 pH/EC/TDS/temperature meter; Minolta SPAD meter; LECO TruSpec Elemental Analyzer |
-| Control Parameters | Aquaponic: NH3+NO2 <=4 ppm ceiling, DO 6-7 ppm, pH 7.9-8.4 then 6.8-7.0, NO3- target 40-50 ppm, EC 0.77-0.83 mS/cm. NO COLUMN, paired hydroponic targets: pH 6.3, EC 0.8-2.3 mS/cm by growth stage |
+| Control Parameters | Aquaponic: NH3+NO2 <=4 ppm ceiling, DO 6-7 ppm, pH 7.9-8.4 then 6.8-7.0, NO3- target 40-50 ppm, EC 0.77-0.83 mS/cm.
 | Combination | Coppernose bluegill (Lepomis macrochirus) and 'Cherokee Purple' x 'Maxifort' grafted tomato; aquaponic vs hydroponic, media-based (expanded shale) |
 
 **Site**
@@ -184,8 +144,6 @@ System x Graft interaction significant for B, Zn, P, S (Table 9-10). System main
 | Statistically analysed | Y |
 | Replicates (n) | 3 |
 
-**Experimental Remarks:** TRIAL DEFINITION: this row = grafted 'Cherokee Purple' tomato grown in the aquaponic system (subplot within the aquaponic whole-plot). Paired control = grafted tomato in the hydroponic system, noted in remarks since the schema carries one HYD twin per row. The other row in this paper covers the nongrafted treatment. Evidenced by split-plot RCBD with system as whole-plot and graft as subplot (Methods p.1334) and per-treatment Tables 2, 3, 5, 10. \| NO COLUMN: paired hydroponic-side values this schema has no HYD twin for -- water temp avg 27.3 degC through production (p.1334); EC target 0.8 mS/cm (seedling) rising to 2.0-2.3 mS/cm (later production) (p.1333); DO maintained 6-7 ppm via two 227-L aeration pumps (p.1334); target pH 6.3 via pH Up/Down (p.1333); pump rate 9828 L/h = 163.8 L/min (UNIT CONVERSION ONLY, p.1333); reservoirs 3x379 L = 1137.9 L (p.1333, reservoirs only, excludes grow-bed volume). \| Initial Stock density NR: paper states '40 bluegill per tank (0.45 kg of fish harvest weight/34 L of water)' (p.1333) -- explicitly labelled harvest weight, not an initial stocking density, so not entered in this column. If it were a density figure: UNIT CONVERSION ONLY: 0.45 kg/34 L = 13.2 kg/m3 (not recorded as Initial Stock density because the paper's own label is 'harvest weight'). \| WARN-CHECK NO3-N: paper states 'NO3- in each system was allowed to reach 40 to 50 ppm' (p.1333) using the ion symbol NO3- throughout Methods, never NO3-N. Whether the reported ppm is as NO3- ion or as N-equivalent (factor of 4.43 apart) is not stated, and probe/kit calibration basis is not given. Recorded as-is (40-50) since no conversion basis is supplied; both readings are defensible depending on instrument calibration. Flagging for REVIEW.md. \| Aq pH NR: only pre-production establishment-phase ranges are given -- 'pH was maintained from 7.9 to 8.4' during bacterial establishment (p.1333), then 'decreased gradually to 6.8 to 7.0... over the next 20 d' once nutrient circulation began (p.1333). No production-phase trial-mean pH is stated for either system, so left NR rather than reporting an establishment-phase range as a production trial mean. \| TAN/NH4-N, NO2-N NR: paper gives only a combined ceiling, 'NH3 and NO2- levels never exceeded 4 ppm' (p.1333) -- not separable into the two analytes and not a trial mean. \| AP/HYD/Plant fresh weight/Plant dry matter NR: System x Graft interaction was not significant for shoot/root fresh & dry weight or total/unmarketable fruit weight/number (Table 7 p.1336, p=0.11-0.97), so the paper reports only System main effects (pooled across graft) and Graft main effects (pooled across system) in Table 8 -- no joint 'aquaponic + graft' cell is printed anywhere in the paper. System main effects for reference (NO COLUMN, not graft-specific): Shoot fresh wt AP 2.0b / HYD 2.4a kg; Shoot dry wt AP 0.3b / HYD 0.4a kg; Root fresh wt AP 1.4a / HYD 0.7b kg (46.4% greater AP); Root dry wt AP 0.3a / HYD 0.3a kg; Unmarketable fruit(n) AP 20.0b / HYD 31.0a; Total fruit wt AP 2.6b / HYD 3.7a kg (all per plant, Table 8 p.1336). Graft main effects for reference: Shoot fresh 2.9a(grafted)/1.5b(nongrafted) kg; Shoot dry 0.5a/0.3b kg; Root fresh 1.2a/0.8b kg; Root dry 0.3a/0.2b kg; Unmarketable fruit(n) 27.0a/24.0a (ns); Total fruit wt 3.5a/2.8a kg (ns). \| WARN-MATERIAL fruit-number label (paper-level, not a specific cell in this schema): abstract (p.1332) attributes the significant 35.4% hydroponic-vs-aquaponic difference to 'Total fruit number', but Results text (p.1336) and Table 7 attribute the same 35.4% figure to 'Unmarketable fruit number' (Total fruit no. System p=0.09 ns; Unmarketable fruit no. System p=0.05 sig). Results text and Table 7 agree with each other against the abstract, so the abstract's variable label is treated as the error; no cell in this schema is affected since there is no fruit-count column. See note Extraction notes. \| Average room Temperature: paper reports separate per-year daytime production averages (25.2 degC 2021, 25.9 degC 2022, p.1332), not a single combined-years figure; both recorded, this is not a conflict (two different years, not two claims about the same year). \| SPAD System x Graft cell for this treatment: AP 48.0a, paired HYD 50.8a (Table 5 p.1335, combined-years mean, no month split); all four System x Graft SPAD cells share LSD letter 'a' despite a significant omnibus interaction test (p=0.03, Table 1), so pairwise letters show no significant difference even though the interaction itself was significant -- reported as stated, not reconciled.
-
 #### deerGraftedNongraftedCherokee2023-T2
 
 **Fish**
@@ -200,7 +158,7 @@ System x Graft interaction significant for B, Zn, P, S (Table 9-10). System main
 
 | Field | Value |
 |---|---|
-| Water recycle | 201.6 L/min (UNIT CONVERSION ONLY: 12,096 L/h / 60, AquaPulse AP-IPP3200 pool pump) |
+| Water recycle | 201.6 L/min (12,096 L/h / 60, AquaPulse AP-IPP3200 pool pump) |
 | Water volume in the system | 575 (fish tank + filtration + grow beds combined, aquaponic system, p.1333) |
 | Water type | Untreated greenhouse tap water |
 | Dissolved Oxigen | 6-7 |
@@ -231,7 +189,7 @@ System x Graft interaction significant for B, Zn, P, S (Table 9-10). System main
 | Climate control | Y (Commercial-grade fans added to correct high-heat/humidity-induced edema during year 1 (p.1336); trellis lines and fans shaken weekly to aid pollination (p.1333)) |
 | Nutrient supplemented | Y (Aquaponic: fish-feed rate adjusted to NO3 accumulation, chelated iron, K/Mg carbonate (p.1333). Paired hydroponic: Masterblend 4N-7.9P-31.5K + calcium nitrate + magnesium sulfate, EC managed 0.8-2.3 mS/cm by growth stage (p.1333)) |
 | Equipment | AquaDyne AD1000 bead filter; AquaPulse AP-IPP3200 pool pump (aquaponic, 12,096 L/h); Vivosun 332567 underwater pump (paired hydroponic, 9828 L/h); HANNA HI9813-61 pH/EC/TDS/temperature meter; Minolta SPAD meter; LECO TruSpec Elemental Analyzer |
-| Control Parameters | Aquaponic: NH3+NO2 <=4 ppm ceiling, DO 6-7 ppm, pH 7.9-8.4 then 6.8-7.0, NO3- target 40-50 ppm, EC 0.77-0.83 mS/cm. NO COLUMN, paired hydroponic targets: pH 6.3, EC 0.8-2.3 mS/cm by growth stage |
+| Control Parameters | Aquaponic: NH3+NO2 <=4 ppm ceiling, DO 6-7 ppm, pH 7.9-8.4 then 6.8-7.0, NO3- target 40-50 ppm, EC 0.77-0.83 mS/cm.
 | Combination | Coppernose bluegill (Lepomis macrochirus) and 'Cherokee Purple' x 'Maxifort' nongrafted tomato; aquaponic vs hydroponic, media-based (expanded shale) |
 
 **Site**
@@ -252,8 +210,6 @@ System x Graft interaction significant for B, Zn, P, S (Table 9-10). System main
 | Statistic Details | Linear mixed-models repeated-measures analysis; random effects year, replication/block within year, whole-plot error, subplot error; Fisher's LSD, alpha=0.05; SAS/STAT v9.4 (p.1334) |
 | Statistically analysed | Y |
 | Replicates (n) | 3 |
-
-**Experimental Remarks:** TRIAL DEFINITION: this row = nongrafted 'Cherokee Purple' tomato grown in the aquaponic system (subplot within the aquaponic whole-plot). Paired control = nongrafted tomato in the hydroponic system, noted in remarks since the schema carries one HYD twin per row. The other row in this paper covers the grafted treatment. Evidenced by split-plot RCBD with system as whole-plot and graft as subplot (Methods p.1334) and per-treatment Tables 2, 3, 5, 10. \| NO COLUMN: paired hydroponic-side values this schema has no HYD twin for -- water temp avg 27.3 degC through production (p.1334); EC target 0.8 mS/cm (seedling) rising to 2.0-2.3 mS/cm (later production) (p.1333); DO maintained 6-7 ppm via two 227-L aeration pumps (p.1334); target pH 6.3 via pH Up/Down (p.1333); pump rate 9828 L/h = 163.8 L/min (UNIT CONVERSION ONLY, p.1333); reservoirs 3x379 L = 1137.9 L (p.1333, reservoirs only, excludes grow-bed volume). \| Initial Stock density NR: paper states '40 bluegill per tank (0.45 kg of fish harvest weight/34 L of water)' (p.1333) -- explicitly labelled harvest weight, not an initial stocking density, so not entered in this column. If it were a density figure: UNIT CONVERSION ONLY: 0.45 kg/34 L = 13.2 kg/m3 (not recorded as Initial Stock density because the paper's own label is 'harvest weight'). \| WARN-CHECK NO3-N: paper states 'NO3- in each system was allowed to reach 40 to 50 ppm' (p.1333) using the ion symbol NO3- throughout Methods, never NO3-N. Whether the reported ppm is as NO3- ion or as N-equivalent (factor of 4.43 apart) is not stated, and probe/kit calibration basis is not given. Recorded as-is (40-50) since no conversion basis is supplied; both readings are defensible depending on instrument calibration. Flagging for REVIEW.md. \| Aq pH NR: only pre-production establishment-phase ranges are given -- 'pH was maintained from 7.9 to 8.4' during bacterial establishment (p.1333), then 'decreased gradually to 6.8 to 7.0... over the next 20 d' once nutrient circulation began (p.1333). No production-phase trial-mean pH is stated for either system, so left NR rather than reporting an establishment-phase range as a production trial mean. \| TAN/NH4-N, NO2-N NR: paper gives only a combined ceiling, 'NH3 and NO2- levels never exceeded 4 ppm' (p.1333) -- not separable into the two analytes and not a trial mean. \| AP/HYD/Plant fresh weight/Plant dry matter NR: System x Graft interaction was not significant for shoot/root fresh & dry weight or total/unmarketable fruit weight/number (Table 7 p.1336, p=0.11-0.97), so the paper reports only System main effects (pooled across graft) and Graft main effects (pooled across system) in Table 8 -- no joint 'aquaponic + graft' cell is printed anywhere in the paper. System main effects for reference (NO COLUMN, not graft-specific): Shoot fresh wt AP 2.0b / HYD 2.4a kg; Shoot dry wt AP 0.3b / HYD 0.4a kg; Root fresh wt AP 1.4a / HYD 0.7b kg (46.4% greater AP); Root dry wt AP 0.3a / HYD 0.3a kg; Unmarketable fruit(n) AP 20.0b / HYD 31.0a; Total fruit wt AP 2.6b / HYD 3.7a kg (all per plant, Table 8 p.1336). Graft main effects for reference: Shoot fresh 2.9a(grafted)/1.5b(nongrafted) kg; Shoot dry 0.5a/0.3b kg; Root fresh 1.2a/0.8b kg; Root dry 0.3a/0.2b kg; Unmarketable fruit(n) 27.0a/24.0a (ns); Total fruit wt 3.5a/2.8a kg (ns). \| WARN-MATERIAL fruit-number label (paper-level, not a specific cell in this schema): abstract (p.1332) attributes the significant 35.4% hydroponic-vs-aquaponic difference to 'Total fruit number', but Results text (p.1336) and Table 7 attribute the same 35.4% figure to 'Unmarketable fruit number' (Total fruit no. System p=0.09 ns; Unmarketable fruit no. System p=0.05 sig). Results text and Table 7 agree with each other against the abstract, so the abstract's variable label is treated as the error; no cell in this schema is affected since there is no fruit-count column. See note Extraction notes. \| Average room Temperature: paper reports separate per-year daytime production averages (25.2 degC 2021, 25.9 degC 2022, p.1332), not a single combined-years figure; both recorded, this is not a conflict (two different years, not two claims about the same year). \| SPAD System x Graft cell for this treatment: AP 42.3a, paired HYD 48.4a (Table 5 p.1335, combined-years mean, no month split); all four System x Graft SPAD cells share LSD letter 'a' despite a significant omnibus interaction test (p=0.03, Table 1), so pairwise letters show no significant difference even though the interaction itself was significant -- reported as stated, not reconciled.
 
 ### Plant Measurements
 
