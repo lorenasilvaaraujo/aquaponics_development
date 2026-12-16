@@ -11,7 +11,7 @@ EXTRA=[('Microbes, biofiltration and plant health',re.compile(r'microorganism|rh
  ('System design, media and sizing',re.compile(r'fouling|backwash|solids|recirculation|BFT|HBFT|complete, working systems|hydroponic systems$',re.I)),
  ('Modelling, sensing and research methods',re.compile(r'sensor|controller|occlusion|variance|standard deviation|measures of yield|non-invasive|hydrology|carrying capacity',re.I)),
  ('Economics, markets and policy',re.compile(r'subsid|credit|alliance|training|manual for farmers|Brazilian conditions|local conditions|each location|imported goods|multidisciplinary',re.I))]
-RO={'Supplement aquaponic solution to reach marketable':'Nutrients and supplementation','Investigate fruit acidity':'Product quality and food safety',
+RO={'Measure chloride as well as sodium':'pH and water chemistry','Root mass and nutrient content of leaves':'Nutrients and supplementation','The best ratio of fish to vegetable production':'System design, media and sizing','Monitor survival and growth of nursery seedlings':'Plant growth and physiology','Test planting densities above 380':'Plant growth and physiology','Transplant older seedlings':'Plant growth and physiology','Supplement aquaponic solution to reach marketable':'Nutrients and supplementation','Investigate fruit acidity':'Product quality and food safety',
 'Investigate more plants to find':'Nutrients and supplementation','Whether batch culture of basil':'Plant growth and physiology',
 'Test HFS above 15%':'System design, media and sizing','For designer diets':'Fish, stocking and feeding','Bioponics with DCAP':'Nutrients and supplementation',
 'Treat and reuse the water and solids':'Environmental impact, water and energy use','Off-flavour compounds':'Product quality and food safety',
