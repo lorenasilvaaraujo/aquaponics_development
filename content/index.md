@@ -12,8 +12,8 @@ enableToc: false
   <a href="/optimizer.htm" target="_blank" rel="noopener" style="display:inline-block; padding:.8rem 1.8rem; margin:.3rem; background:linear-gradient(135deg,#284b63,#7b97aa); color:#fff; border-radius:10px; text-decoration:none; font-weight:600;">
     🧮 Try the Aquaponics Investment Dashboard
   </a>
-  <a href="/aquaponics_npv_model_s1.xlsx" download style="display:inline-block; padding:.8rem 1.8rem; margin:.3rem; background:linear-gradient(135deg,#1d6f42,#5fa77a); color:#fff; border-radius:10px; text-decoration:none; font-weight:600;">
-    📊 Download the Excel model
+  <a href="/excel-model" style="display:inline-block; padding:.8rem 1.8rem; margin:.3rem; background:linear-gradient(135deg,#1d6f42,#5fa77a); color:#fff; border-radius:10px; text-decoration:none; font-weight:600;">
+    📊 Excel model (coming soon)
   </a>
 </p>
 
