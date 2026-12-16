@@ -35,6 +35,7 @@ def short(k):
     return f'{a} {m.group(2)}' if m else k
 by=collections.defaultdict(list)
 from overrides import override
+from summaries import CLAIMS,YIELD,yield_summary,box
 Y='Plant yield: aquaponics compared with hydroponics'
 def place(c):
     th=override(c) or theme(c)
@@ -47,6 +48,9 @@ out=['---','title: Claims by topic','enableToc: true','unlisted: true','---','',
 for n in order:
     if not by.get(n): continue
     out+=[f'## {n}','']
+    tk={k for _,ks in by[n] for k in ks}
+    if n==YIELD: out+=box(yield_summary(tk))
+    elif n in CLAIMS: out+=box(CLAIMS[n].format(papers=len(tk)))
     for c,ks in sorted(by[n],key=lambda x:x[0].lower()):
         out.append(f'- {c} ({"; ".join(f"[[{k}|{label(k)}]]" for k in ks)})')
     out.append('')

@@ -8,6 +8,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Economics, markets and policy
 
+> [!summary] In short
+> The most frequent request: economic studies at commercial scale with real costs and returns, plus better certification and labelling routes for aquaponic products.
+
 - A manual for farmers after further trials ([[leeComparativeStudyGrowth2019|Lee et al. 2019]])
 - Analyse differences between domestic and imported goods in future work (p. 96) ([[femeniaMetaAnalysisPrice2019|Femenia 2019]])
 - Assess the economic feasibility of biochar in commercial aquaponics ([[ahmedImpactBiofilmSupport2026|Ahmed et al. 2026]])
@@ -55,6 +58,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Environmental impact, water and energy use
 
+> [!summary] In short
+> Life cycle assessments, lower energy and water use, and turning fish sludge into plant fertiliser are the main requests.
+
 - Better nutrient management of complemented aquaponics and energy optimisation (p. 17) ([[chatzigeorgiouSustainableGreenhouseGrape2026|Chatzigeorgiou et al. 2026]])
 - Combine solids remineralisation with targeted supplementation ([[lobanovImprovingPlantHealth2021|Lobanov et al. 2021]])
 - Culture and nutrient strategies that cover plant needs with the least environmental impact ([[aslanidouNutrientsUseEfficiency2023|Aslanidou et al. 2023]])
@@ -91,6 +97,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Longer, larger and broader trials
 
+> [!summary] In short
+> Many trials were short and small. Authors ask for multi-cycle, year-round and commercial-scale trials to test long-term stability and nutrient build-up.
+
 - Assess long-term system stability ([[ahmedImpactBiofilmSupport2026|Ahmed et al. 2026]])
 - Calibrate and validate the model with data from a real system ([[tariganExplorativeStudyAquaponics2021|Tarigan et al. 2021]])
 - Effects of long-term nutrient accumulation on plants ([[goddekNavigatingDecoupledAquaponic2016|Goddek et al. 2016]])
@@ -126,6 +135,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Decoupled and multi-loop systems
 
+> [!summary] In short
+> More direct comparisons of decoupled aquaponics with hydroponics and with coupled systems, and standard rules for adjusting nutrients in the plant loop.
+
 - Better fertigation management in decoupled systems, to approach the efficiency of the coupled one ([[aslanidouNutrientsUseEfficiency2023|Aslanidou et al. 2023]])
 - Comparisons of decoupled aquaponics with hydroponics ([[ayipioComparisonsAquaponicConventional2019|Ayipio et al. 2019]])
 - Decouple fish and plant tanks to control pH separately ([[emerencianoMineralSupplementationJade2025|Emerenciano et al. 2025]])
@@ -138,6 +150,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 - Test other biostimulants in decoupled aquaponics ([[chandrouExploringPotentialBiostimulants2024|Chandrou et al. 2024]])
 
 ## Microbes, biofiltration and plant health
+
+> [!summary] In short
+> Which microbes live in the root zone and biofilter, how they change as a system matures, how they affect plant growth, and the disease and food-safety risks between fish and plants.
 
 - A comparison with stand-alone hydroponics; how to handle pests and diseases in a linked system ([[tokunagaEconomicsSmallscaleCommercial2015|Tokunaga et al. 2015]])
 - A stress test with Pythium to judge the biocontrol agent ([[gartmannBioponicsOrganicClosedLoop2023|Gartmann et al. 2023]])
@@ -179,6 +194,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Fish, stocking and feeding
 
+> [!summary] In short
+> Fish feeds designed for aquaponics (less fishmeal, protein and phosphorus; more of the nutrients plants lack), and stocking and feeding rates matched to plant needs.
+
 - Avoid raising fish stocking density, given the nitrate and sodium levels ([[caloneImprovingWaterManagement2019|Calone et al. 2019]])
 - Crayfish yield in aquaponics ([[sahaGrowthYieldPlant2016|Saha et al. 2016]])
 - Develop feeding strategies and diet formulations that reduce losses (p. 1319) ([[montanhiniNutrientLoadEstimation2015|Neto & Ostrensky 2015]])
@@ -207,6 +225,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## pH and water chemistry
 
+> [!summary] In short
+> Ways to control pH without adding sodium, and safe limits for sodium, chloride and sulphate building up in long-running systems.
+
 - A pH control method that does not add sodium ([[leeComparativeStudyGrowth2019|Lee et al. 2019]])
 - Alkalising materials and doses suited to each fish species ([[leePhotosynthesisGrowthYield2022|Lee et al. 2022]])
 - Biochar from other biomass feedstocks, to raise ammonia removal ([[suSimultaneousRemovalToxic2020|Su et al. 2020]])
@@ -233,6 +254,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Product quality and food safety
 
+> [!summary] In short
+> Sensory, nutritional and safety data for aquaponic produce, and quality standards as a basis for commercial sales.
+
 - Chlorophyll analysis of leaves and observation of deficiency symptoms ([[licameleBiomassProductionNutrient2009|Licamele et al. 2009]])
 - Essential oils identified and quantified with standards ([[wilsonComparisonAquaponicsHydroponics2017|Wilson et al. 2017]])
 - Investigate fruit acidity in relation to harvest stage (p. 52) ([[madusankaComparativeAssessmentIntensive2023|Madusanka et al. 2023]])
@@ -248,11 +272,17 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Plant yield: aquaponics compared with hydroponics
 
+> [!summary] In short
+> Few requests here: the nutrient response of each crop in aquaponics, and how the solids-removal method affects plant performance.
+
 - Match growing conditions to each cultivar ([[gargaroLetUsInvestigate2023|Gargaro et al. 2023]])
 - Research on how solids removal technique affects hydroponic crop performance ([[timmonsRecirculatingAquaculture2010|Timmons & Ebeling 2010]])
 - The nutrient response of each crop species grown in aquaponics, to match supplements and effort to the crop ([[nozziNutrientManagementAquaponics2018|Nozzi et al. 2018]])
 
 ## Nutrients and supplementation
+
+> [!summary] In short
+> The largest group: rules for supplementation (which nutrient, how much, when), feeds formulated to match plant needs, and continuous monitoring of nutrients in the water.
 
 - A fertiliser designed around the nutrients in biofloc effluent ([[pinhoDecoupledFLOCponicsSystems2021|Pinho et al. 2021]])
 - A nutrient formulation designed for spinach as the hydroponic reference ([[vandamGrowthTissueElemental2017|Vandam et al. 2017]])
@@ -320,6 +350,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Climate, light and greenhouse
 
+> [!summary] In short
+> Year-round and seasonal trials, and system designs matched to the local climate, light and heating.
+
 - A full growing season, after the aquaponic system is established ([[wilsonComparisonAquaponicsHydroponics2017|Wilson et al. 2017]])
 - Active cooling with recovery of condensed water ([[suhlAdvancedAquaponicsEvaluation2016|Suhl et al. 2016]])
 - Best technical design of aquaponic systems for a given climate, fish species, crop and heating or cooling capacity ([[lennardComparisonPlantGrowth2019|Lennard & Ward 2019]])
@@ -334,6 +367,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 - Year-round plant production without a winter break, modelled for water transfer, heating, CO₂ and lighting ([[baganzProfitabilityMultiLoopAquaponics2020|Baganz et al. 2020]])
 
 ## System design, media and sizing
+
+> [!summary] In short
+> Design coefficients such as the fish-to-plant ratio for each crop, better grow-bed and substrate designs, and data from commercial-scale systems.
 
 - A better vertical design for small spaces, such as NFT pipes in place of felt ([[perezurrestarazuSuitabilityOptimizationFAO2019|Pérez-Urrestarazu et al. 2019]])
 - Assess scalability under commercial or semi-commercial conditions ([[deleonramirezPhysiologicalStressYield2025|De León-Ramírez et al. 2025]])
@@ -368,6 +404,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 
 ## Modelling, sensing and research methods
 
+> [!summary] In short
+> Models and controllers validated on real systems, better sensors, and reporting of variance so studies can be pooled.
+
 - Combine load estimates with reservoir hydrology to assess carrying capacity (p. 1319) ([[montanhiniNutrientLoadEstimation2015|Neto & Ostrensky 2015]])
 - Fresh weight and dry matter as measures of yield ([[wilsonComparisonAquaponicsHydroponics2017|Wilson et al. 2017]])
 - Ion-selective sensors with feedback control of the solution ([[suhlAdvancedAquaponicsEvaluation2016|Suhl et al. 2016]])
@@ -381,6 +420,9 @@ What the authors of 148 papers say still needs to be researched, grouped by topi
 - Ways to reduce the error from occlusion ([[reyesyanesRealtimeGrowthRate2020|Reyes-Yanes et al. 2020]])
 
 ## Crops, cultivars and plant growth
+
+> [!summary] In short
+> More cultivars and species, and the effect of seedling age and planting density.
 
 - Compare tomato cultivars less prone to splitting ([[deerGraftedNongraftedCherokee2023|Deer et al. 2023]])
 - Comparison with equivalent hydroponic systems ([[goddekNavigatingDecoupledAquaponic2016|Goddek et al. 2016]])

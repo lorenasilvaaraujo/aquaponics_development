@@ -8,6 +8,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## Economics, markets and policy
 
+> [!summary] In short
+> 81 papers. Profitability is the main question, and the answers differ. Feasibility studies of one farm in one setting often find a positive NPV, while surveys and case studies report that many commercial farms are not profitable or only marginally so. Labour is most often the largest operating cost, plants bring in most of the revenue, and results are most sensitive to the produce price. Larger farms tend to have lower unit costs. Evidence on a price premium is mixed: some consumer surveys find willingness to pay more, but bidding experiments found the aquaponic label did not raise bids. Where both were costed, hydroponics was usually more profitable than aquaponics at equal prices.
+
 - A 1% fall in the price of fruits and vegetables raises their participation by 0.79%; a 1% rise in income raises it by 0.27% (p. 4, Table 3) ([[claroFamilyIncomeFood2010|Claro & Monteiro 2010]])
 - A high share of capital cost in total cost goes with poor NPV (p. 91-92) ([[lapereTechnoEconomicFeasibilityStudy2010|Lapere 2010]])
 - A hydroponic greenhouse system needs about 3 times the land, 14 times the capital and 5 times the crop price of a soil system to reuse all RAS effluent (abstract; p. 11) ([[mooreEndofpipeHorticulturalReuse2020|Moore et al. 2020]])
@@ -188,6 +191,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## Environmental impact, water and energy use
 
+> [!summary] In short
+> 53 papers. Aquaponics recovers feed nutrients that a stand-alone fish farm would discharge and cuts mineral fertiliser use. Whether it beats hydroponics on environmental impact depends on the functional unit, the water discharge assumed and the energy source. Electricity for heating, cooling, oxygen and lighting is the main impact in most life cycle assessments. Water-use results disagree: some trials found aquaponics used less water than hydroponics, others two to three times more.
+
 - A 300 m2 duckweed pond captures all excess N from the rice system, and raises P, N and water use efficiency by about 8%, 2% and 5% (p. 7) ([[tariganExplorativeStudyAquaponics2021|Tarigan et al. 2021]])
 - A plant factory needs about 247 kWh of electricity per kg of lettuce dry mass, more than any greenhouse studied (p. 281) ([[stanghelliniGreenhouseHorticultureTechnology2024|Stanghellini et al. 2024]])
 - Aquaponic systems recover fish-feed nutrients that would otherwise be discharged as waste ([[rakocyAquaponicsIntegrationFish1994|Rakocy 1994]])
@@ -265,6 +271,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## Decoupled and multi-loop systems
 
+> [!summary] In short
+> 34 papers. Most say decoupling lets fish and plant conditions (pH, nutrients) be set separately. With fertiliser added to the plant loop, decoupled aquaponics yields as much as hydroponics, sometimes more, while using less fertiliser. Without supplements its solution is short of phosphorus, potassium and iron and yields less. Mineral fertiliser remains the main nutrient source in these systems.
+
 - A fish system can therefore be decoupled from the plant system without losing the benefit of fish water (p. 10) ([[wielgoszMicrobialEffectsProduction2017|Wielgosz et al. 2017]])
 - Chemical control is difficult in all designs; decoupled systems allow more options because plant water does not return to the fish ([[folorunsoIntegratedPestDisease2021|Folorunso et al. 2021]])
 - Complementary chemical fertilizer improves decoupled aquaponic basil growth but does not fully close the gap with conventional hydroponics ([[rodgersComplementaryNutrientsDecoupled2022|Rodgers et al. 2022]])
@@ -304,6 +313,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 - Unsupplemented decoupled aquaponic nutrient solution underperforms conventional hydroponics for basil ([[rodgersComplementaryNutrientsDecoupled2022|Rodgers et al. 2022]])
 
 ## Microbes, biofiltration and plant health
+
+> [!summary] In short
+> 36 papers. Nitrification works best at pH 7 or above, higher than most plants prefer, so many systems run at a compromise near pH 7. Plants and raft tanks can take over part of the biofiltration. Microbes and dissolved organic matter in fish water are proposed as reasons plants sometimes grow better than the nutrient levels predict, but trials with sterilised water gave mixed results. Chemical pesticides cannot be used, so pest control has to be biological or physical. Where food safety was checked, no added microbial risk was found.
 
 - A combined biofilter-clarifier can support adequate nitrification in a small-scale aquaponic system ([[ruizvelazcoProduccionAcelgaBeta2024|Ruiz-Velazco et al. 2024]])
 - A compromise pH near 7.0 serves both nitrification and plant nutrient availability (p. 828) ([[timmonsRecirculatingAquaculture2010|Timmons & Ebeling 2010]])
@@ -365,6 +377,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 - Whatever makes fish water work at pH 7 was already in the water before sterilisation; live microbes at the roots are not needed (p. 9–10) ([[wielgoszMicrobialEffectsProduction2017|Wielgosz et al. 2017]])
 
 ## Fish, stocking and feeding
+
+> [!summary] In short
+> 88 papers. Fish usually grow as well in aquaponics as in a fish-only system, with similar feed conversion; coupling rarely harms the fish. Tilapia is the most common species. Stocking density and feeding rate set the nutrient supply to the plants; the usual guide is the UVI feed rate ratio of about 60–100 g of feed per m² of plants per day. Many items are fish-nutrition background: protein needs by size, and replacing fishmeal with plant or insect protein.
 
 - A 20 percent increase in fish feed dose above normal can push aquaponic lettuce yield above a hydroponic control ([[pinedapinedaYieldTwoCultivars2018|Pineda-Pineda et al. 2018]])
 - A feed conversion ratio for plants measures how well nutrients from fish feed end up in saleable plant tissue, and a theoretical value can be computed from feed and plant composition and nutrient retention (p. 1–2, 4) ([[coltComputationFeedConversion2022|Colt & Semmens 2022]])
@@ -514,6 +529,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## pH and water chemistry
 
+> [!summary] In short
+> 47 papers. pH is the central conflict: plants prefer about 5.5–6.5, nitrifying bacteria and fish 7 or higher. Raising a mineral solution to pH 7 cuts lettuce growth, while fish water at pH 7 often does better than mineral solution at the same pH. Aquaponic water has a much lower EC than hydroponic solution, and sodium and chloride build up from feed, bases used for pH control and make-up water. Low alkalinity makes pH unstable.
+
 - A buffer on the digester output lifts overall efficiency from 86% to 94% at under one euro per m2 (p. 37) ([[jansenExplorationDecoupledAquaponics|Jansen 2021]])
 - Alkalinity (about 42 mg/L) was low for biofloc culture and should be above 100 mg/L (p. 232) ([[brolTecnologiaDeBioflocos2017|Brol et al. 2017]])
 - Ammonia and nitrate rose over time in the aquaponic water, while nitrite and phosphate stayed low and stable (p. 1) ([[leeComparativeStudyGrowth2021|Lee & Kim 2021]])
@@ -581,6 +599,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## Product quality and food safety
 
+> [!summary] In short
+> 39 papers. Most find aquaponic produce comparable in quality to hydroponic produce, often with less leaf nitrate and sometimes more antioxidants or phenolics, which several papers link to mild nutrient stress. Chlorophyll is sometimes lower in aquaponics because of iron or nitrogen shortage. Cultivar and harvest stage often matter more than the growing system. One sensory test rated greenhouse aquaponic lettuce below soil-grown lettuce.
+
 - Aquaculture effluent can substitute for inorganic hydroponic fertilizer without a growth or quality penalty ([[prayogoGrowthPerformanceNutrient2021|Prayogo et al. 2021]])
 - Aquaponic and hydroponic fruit quality parity does not extend uniformly to all quality parameters ([[suhlAdvancedAquaponicsEvaluation2016|Suhl et al. 2016]])
 - Aquaponic and hydroponic lettuce do not differ in functional compound content ([[alcarrazQualityLettuceLactuca2018|Alcarraz et al. 2018]])
@@ -633,6 +654,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 - Yield, canopy size and leaf chlorophyll were closely correlated with nitrate, phosphorus and potassium in the root zone (p. 7, 9) ([[yepComparingHydroponicAquaponic2020|Yep et al. 2020]])
 
 ## Plant yield: aquaponics compared with hydroponics
+
+> [!summary] In short
+> Of the 84 papers here that compare aquaponic and hydroponic (or mineral-fertilised) yield directly, **38 report equal or higher yield in aquaponics**, **29 report lower yield**, and **17 find it depends** on supplementation, system age, crop or cultivar. Lower yields are mostly linked to unsupplemented fish water (short of potassium, phosphorus and iron) and to young systems; supplemented and decoupled aquaponics usually matches hydroponics. Several papers say fruiting crops are harder to match than leafy greens and herbs. The other 30 papers in this topic report yields without a direct comparison.
 
 - A chemical nutrient solution gave higher plant height, fresh and dry yield, N, P, K and oil content of basil and mint than aquaponic water in both seasons (p. 568-569, Tables 5-6) ([[salamaEvaluationMintSweet2020|Salama et al. 2020]])
 - Above-ground height of spearmint did not differ between gravel, raft and grow pipes (57.7-63.6 cm) (abstract; p. 6) ([[knausSpearmintMenthaSpicata2021|Knaus et al. 2022]])
@@ -799,6 +823,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## Nutrients and supplementation
 
+> [!summary] In short
+> 96 papers. The most consistent finding: fish water alone is short of potassium, phosphorus and iron, and often calcium, magnesium and manganese, compared with hydroponic solutions. Adding these, to the water or as a foliar spray, closes most of the yield gap. Leaf nutrient levels often stay within sufficiency ranges even when solution concentrations are low. Which nutrient limits first differs by crop and system.
+
 - Added micro-nutrients concentrate in plant root rather than edible plant leaf or fish tissue ([[ruImprovementAquaponicPerformance2017|Ru et al. 2017]])
 - Adding supplements to the water rather than to the feed avoids possible toxicity to fish and gives better control of concentrations ([[coltComparisonNutrientCosts2021|Colt & Schuur 2021]])
 - All crops grew more in aquaponics than in hydroponics, with no nutrients added to the aquaponic water ([[heoEvaluatingCropGrowth2024|Heo et al. 2024]])
@@ -946,6 +973,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## Climate, light and greenhouse
 
+> [!summary] In short
+> 36 papers. Light is the main driver of greenhouse yield: 1% less light gives about 0.5–1% less yield. Heat above about 30 °C harms fruit set and leafy growth, and root-zone temperature can be managed apart from air temperature. Heating the fish water in cold climates and cooling in hot ones are large energy items. Production efficiency is higher at low latitudes with less seasonal variation.
+
 - A 1% increase in light raises the harvestable product by 0.5–1% for most greenhouse crops ([[marcelisQuantificationGrowthResponse2006|Marcelis et al. 2006]])
 - A greenhouse allows stable year-round production (p. 52) ([[ilhamAnalisisKelayakanFinansial2026|Ilham et al. 2026]])
 - A pad-and-fan system also cools the surroundings: with 45 °C outside, air after the pad is 25 °C and leaves the house at about 30 °C (p. 198) ([[stanghelliniGreenhouseHorticultureTechnology2024|Stanghellini et al. 2024]])
@@ -1001,6 +1031,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## System design, media and sizing
 
+> [!summary] In short
+> 38 papers. The fish and plant parts have to be sized to each other; the UVI system used about 7 m² of plant area per m² of fish tank. Comparisons of hydroponic subsystems (NFT, raft, media beds, vertical walls) find different winners for different crops, and the subsystem design can matter more than whether the water comes from fish. Solids on roots are a problem in biofloc aquaponics.
+
 - 15% substitution of peat substrate with a humic-acid fiber substrate can match standard substrate basil growth when irrigated with nutrient-rich (intensive) fish process water ([[knausAquaponicGrowthBasil2024|Knaus et al. 2024]])
 - A balanced system needs a large plant area compared with fish tank area, 7.3:1 in the UVI design (p. 810, 838) ([[timmonsRecirculatingAquaculture2010|Timmons & Ebeling 2010]])
 - A feed with 4.5% N would release about 28.8 g N per kg fed and one with 6.0% N about 38.4 g, which a grower can use to size the plant area ([[dasilvaceroziNutrientReleaseCoefficient2022|Cerozi et al. 2022]])
@@ -1051,6 +1084,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 
 ## Modelling, sensing and research methods
 
+> [!summary] In short
+> 10 papers, mostly on sensing and control: image-based growth measurement, sensor networks and model-based climate control. Meta-analyses note high variation between studies and poor reporting of variance.
+
 - Constant PSO-derived setpoints avoid the energy/complexity cost of online setpoint re-optimization ([[debroyModelBasedPredictive2024|Debroy et al. 2024]])
 - Existing models often ignore how the fish and plant units depend on each other, for example how production volume sets infrastructure needs (p. 2) ([[lobanovAquaponicsCrossroadsProfitability2025|Lobanov et al. 2025]])
 - Faster R-CNN flower detection can serve as an automatable proxy for reproductive-stage onset ([[sangeethaEnhancedCosteffectiveTechniques2020|Sangeetha & Ezhumalai 2020]])
@@ -1067,6 +1103,9 @@ The main claims and findings of 319 papers, grouped by topic. Each one links to 
 - The document tabulates recommendations from published trials and cites each one ([[jorgeRecomendacoesTecnicasPara2019|Jorge et al. 2019]])
 
 ## Plant growth and physiology
+
+> [!summary] In short
+> 20 papers. Cultivar choice changes how well a crop does in aquaponics, sometimes more than the system itself. Aquaponic plants short of nutrients scale back photosynthesis rather than being damaged.
 
 - 'Terenzo' and 'Tumbler' were among the most productive cultivars in most systems ([[richardsonProducingCherryTomatoes2022|Richardson & Arlotta 2022]])
 - Aquaponic plants had thicker crowns and more leaves during growth (p. 5) ([[kimNutrientUptakeRate2024|Kim et al. 2024]])

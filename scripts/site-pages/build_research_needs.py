@@ -3,6 +3,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from topics import theme,THEMES; from names import label
 from paths import CONTENT as C
 from zotero_notes import collect
+from summaries import RESEARCH,box
 rows=collect()
 NONE=re.compile(r'^(None|No (further|future|specific)|Not stated|Nothing|Not read)',re.I)
 SCALE=re.compile(r'longer|larger|long-term|long term|multi-?season|multi-?year|several (seasons|cycles|years)|replicat|commercial scale|pilot|full scale|validate|other (plants|crops|fish|species|system|cultivar|nutrient)|more (crops|species|cultivars)|different (crops|species|fish|plants|cultivars|systems)|wider range|scale-up|scaling',re.I)
@@ -58,6 +59,7 @@ n_items=0
 for n in order:
     if not by.get(n): continue
     out+=[f'## {n}','']
+    if n in RESEARCH: out+=box(RESEARCH[n])
     for l,k in sorted(by[n],key=lambda x:x[0].lower()):
         l=l.rstrip(); l=l[:-1] if l.endswith('.') else l
         out.append(f'- {l} ([[{k}|{label(k)}]])'); n_items+=1
